@@ -1,0 +1,24 @@
+# CI run 4 (981815c): first attempt at the failing-test demo; it was blocked by the lint gate instead
+https://github.com/priyankachanapati/Full-Stack-Day-18/actions/runs/47764164060
+failure  2026-12-07T06:29:34Z -> 2026-12-07T06:31:21Z
+  Backend – migrations and API on PostgreSQL 17: success
+  Frontend – oxlint, tsc, vitest, build: success
+  End to end – Playwright (local API, stub AI provider): success
+  Backend – ruff, pytest (SQLite), activities: failure
+  Secret scan (gitleaks) and tracked-file check: success
+  Docker – build images, compose up, smoke test: skipped
+
+## what actually failed: the ruff step, before pytest ran (my demo comment line was 103 > 100 characters)
+uv run ruff check .
+E501 Line too long (103 > 100)
+Found 1 error.
+##[error]Process completed with exit code 1.
+=> the lint gate blocks too; the test demo is repeated in run 5 with a shorter comment.
+
+## PR checks at that moment
+Backend – ruff, pytest (SQLite), activities	fail	10s	https://github.com/priyankachanapati/Full-Stack-Day-18/actions/runs/47764164060/job/146445379756	
+Docker – build images, compose up, smoke test	skipping	0	https://github.com/priyankachanapati/Full-Stack-Day-18/actions/runs/47764164060/job/146446144457	
+Backend – migrations and API on PostgreSQL 17	pass	38s	https://github.com/priyankachanapati/Full-Stack-Day-18/actions/runs/47764164060/job/146445379429	
+End to end – Playwright (local API, stub AI provider)	pass	1m44s	https://github.com/priyankachanapati/Full-Stack-Day-18/actions/runs/47764164060/job/146445379726	
+Frontend – oxlint, tsc, vitest, build	pass	34s	https://github.com/priyankachanapati/Full-Stack-Day-18/actions/runs/47764164060/job/146445379707	
+Secret scan (gitleaks) and tracked-file check	pass	9s	https://github.com/priyankachanapati/Full-Stack-Day-18/actions/runs/47764164060/job/146445379823	
