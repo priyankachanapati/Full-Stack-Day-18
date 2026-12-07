@@ -32,4 +32,5 @@ def estimate(model: str, input_tokens: int, output_tokens: int) -> float:
     p = price(model)
     if p is None:
         return 0.0
-    return (input_tokens * p.input + output_tokens * p.output) / 1_000_000
+    # rounded to 1e-10 USD: removes float noise (0.00016673000000000002) in spans and logs
+    return round((input_tokens * p.input + output_tokens * p.output) / 1_000_000, 10)

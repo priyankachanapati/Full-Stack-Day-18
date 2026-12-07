@@ -1,0 +1,13 @@
+# CI run 1 (f3b11f5): failed at job setup, before any test ran
+https://github.com/priyankachanapati/Full-Stack-Day-18/actions/runs/47761717481
+failure
+  Backend – ruff, pytest (SQLite), activities: failure
+  Secret scan (gitleaks) and tracked-file check: failure
+  End to end – Playwright (local API, stub AI provider): failure
+  Frontend – oxlint, tsc, vitest, build: success
+  Backend – migrations and API on PostgreSQL 17: failure
+  Docker – build images, compose up, smoke test: skipped
+cause: astral-sh/setup-uv@v10 (the action has no major tag) and gitleaks-action needs pull-requests: read
+       message: ^[[32m'Resource not accessible by integration'^[[39m,
+ ##[error]Unable to resolve action `astral-sh/setup-uv@v10`, unable to find version `v10`
+ RequestError [HttpError]: Resource not accessible by integration

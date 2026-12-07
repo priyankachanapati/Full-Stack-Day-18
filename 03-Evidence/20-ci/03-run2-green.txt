@@ -1,0 +1,13 @@
+# CI run 2 (87efef4) after the fix
+https://github.com/priyankachanapati/Full-Stack-Day-18/actions/runs/47762187846
+success  2026-12-07T06:14:15Z -> 2026-12-07T06:22:55Z
+  Backend – ruff, pytest (SQLite), activities: success  2026-12-07T06:14:17Z -> 2026-12-07T06:18:01Z
+  Backend – migrations and API on PostgreSQL 17: success  2026-12-07T06:14:18Z -> 2026-12-07T06:14:54Z
+  Frontend – oxlint, tsc, vitest, build: success  2026-12-07T06:14:18Z -> 2026-12-07T06:14:50Z
+  Secret scan (gitleaks) and tracked-file check: success  2026-12-07T06:14:18Z -> 2026-12-07T06:14:29Z
+  End to end – Playwright (local API, stub AI provider): success  2026-12-07T06:14:18Z -> 2026-12-07T06:16:25Z
+  Docker – build images, compose up, smoke test: success  2026-12-07T06:18:04Z -> 2026-12-07T06:22:54Z
+
+Backend – ruff, pytest (SQLite), activities	2026-12-07T06:17:53.3270093Z 538 passed, 5 skipped in 199.76s (0:03:19)
+Backend – migrations and API on PostgreSQL 17	2026-12-07T06:14:46.0364636Z ============================== 5 passed in 1.99s ===============================
+Frontend – oxlint, tsc, vitest, build	2026-12-07T06:14:46.7229878Z       Tests  101 passed (101)
