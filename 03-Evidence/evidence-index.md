@@ -15,7 +15,7 @@ PNG files next to a `.txt` log are that log rendered as an image (`02-Documentat
 | `20-ci/04-run3-gitleaks-blocked-false-positive.txt` | run 3 blocked by the secret scan; reviewed false positive | live |
 | `20-ci/05-run4-lint-gate-blocked.txt` | first failing-test attempt stopped earlier by the lint gate (ruff E501 on my demo comment) | live |
 | `20-ci/05-run5-failing-test-blocks.txt`, `05-run5-*.png` | deliberately failing test: 1 failed / 537 passed, backend job red, Docker job skipped, PR check failing | live (gh output rendered as PNG) |
-| `20-ci/06-run5-restored-green.txt`, `06-*.png` | test restored (revert): all jobs green again | live |
+| `20-ci/06-run6-restored-green.txt`, `.png` | run 6: test restored by `git revert` (file identical to before), all 6 jobs green, CI test counts | live (gh output rendered as PNG) |
 | `30-docker/01-compose-refuses-without-secrets.txt` | `${VAR:?}` stops Compose without `.env` | live |
 | `30-docker/02-compose-build.txt` | image build log | live |
 | `30-docker/03-app-running-in-compose.png` | app served by the web container | live |

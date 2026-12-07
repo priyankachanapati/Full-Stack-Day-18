@@ -358,6 +358,7 @@ A(table(["Challenge", "Resolution"], [
     ["gitleaks blocked run 3 on the public CPython GPG key id", "reviewed and allowed by exact fingerprint, rule unchanged"],
     ["First failing-test demo stopped at lint (E501)", "kept as evidence of the lint gate, repeated with a shorter comment"],
     ["Runbook jq queries broke on plain-text start-up lines", "<code>jq -R 'fromjson? | ...'</code>, tested on the running stack"],
+    ["Reverting the demo commits also removed two evidence files that had been committed together with the demo change", "restored both from that commit; since then the demo change and other files are never committed together"],
 ], [234, 234]))
 A(table(["Deviation", "Reason", "What would be needed"], [
     ["No cloud deployment (Azure Container Apps)", "no Azure account or CLI in my environment; I did not want to create paid resources", "my Azure account and approval; steps are in the runbook"],
