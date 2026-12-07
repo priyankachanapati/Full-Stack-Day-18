@@ -28,7 +28,41 @@ class Output(BaseModel):
 
 
 class Health(BaseModel):
-    status: str
+    """Day 18: `checks` lists each critical dependency (only on /health, not on /health/live)."""
+
+    status: Literal["ok", "unavailable"]
+    checks: dict[str, Literal["ok", "unreachable"]] | None = None
+
+
+class ModelPrice(BaseModel):
+    model: str
+    input_usd_per_million: float
+    output_usd_per_million: float
+
+
+class LlmUsageDay(BaseModel):
+    day: str
+    model: str
+    requests: int
+    errors: int
+    input_tokens: int
+    output_tokens: int
+    avg_latency_ms: int
+    max_latency_ms: int
+    estimated_cost_usd: float
+    priced: bool
+
+
+class LlmUsageReport(BaseModel):
+    days: int
+    since: str
+    rows: list[LlmUsageDay]
+    total_tokens: int
+    total_estimated_cost_usd: float
+    pricing_source: str
+    pricing_read_on: str
+    pricing_note: str
+    prices: list[ModelPrice]
 
 
 class UserCreate(Input):

@@ -53,6 +53,12 @@ OTHER_ENDPOINTS = {
         None,
         {"owner": 403, "other": 403, "agent": 200},
     ),
+    "LLM usage and cost (Day 18)": (
+        "GET",
+        "/ops/llm-usage",
+        None,
+        {"owner": 403, "other": 403, "agent": 200},
+    ),
 }
 # Day 15 Ticket Assistant. Without a model client /agent/ask answers 503 after the sign-in check;
 # unknown approval and trace ids are 404 for everyone signed in (ownership: test_agent_api.py).
@@ -67,7 +73,7 @@ AGENT_ASSISTANT_ENDPOINTS = {
     ),
     "agent trace": ("GET", "/agent/traces/{trace_id}", None, 404),
 }
-PUBLIC = {("/health", "get"), ("/users", "post"), ("/token", "post")}
+PUBLIC = {("/health", "get"), ("/health/live", "get"), ("/users", "post"), ("/token", "post")}
 
 
 @pytest.fixture

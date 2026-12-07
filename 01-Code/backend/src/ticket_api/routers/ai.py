@@ -18,8 +18,10 @@ from ticket_api.dependencies import (
     Db,
     Now,
     Triager,
+    UsageLog,
     to_ticket,
 )
+from ticket_api.observability.llm import ObservedProvider
 from ticket_api.security import CurrentUser
 
 router = APIRouter(tags=["ai"])
@@ -86,11 +88,12 @@ def triage_log(
     },
 )
 async def chat(
-    data: schemas.ChatRequest, request: Request, provider: AiProvider
+    data: schemas.ChatRequest, request: Request, provider: AiProvider, recorder: UsageLog
 ) -> StreamingResponse:
     """Streams the assistant's answer as delta events, then a done or error event."""
     if provider is None:
         raise errors.ServiceUnavailable("The AI assistant is not configured on this server.")
+    provider = ObservedProvider(provider, "chat", recorder)
     history = [m.model_dump() for m in data.messages]
     try:
         first, events = await ai_chat.open_stream(provider, history)

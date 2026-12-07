@@ -10,8 +10,7 @@ from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.openapi.utils import get_openapi
 
-from ticket_api import errors, security
-from ticket_api.ai import logs as ai_logs
+from ticket_api import config, database, errors, security
 from ticket_api.dependencies import (  # noqa: F401  (re-exported for tests and tools)
     get_agent_client,
     get_agent_settings,
@@ -20,20 +19,23 @@ from ticket_api.dependencies import (  # noqa: F401  (re-exported for tests and 
     get_provider,
     get_triage_service,
 )
-from ticket_api.routers import agent, ai, auth, knowledge, system, tickets
+from ticket_api.observability import logs, tracing
+from ticket_api.observability.middleware import RequestTelemetry
+from ticket_api.routers import agent, ai, auth, knowledge, ops, system, tickets
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    config.validate()  # Day 18: refuse to start with missing or invalid settings (names only)
     security.jwt_secret()  # refuse to start without a proper signing secret
-    ai_logs.configure()
+    logs.configure()
     yield
 
 
 docs = os.getenv("ENABLE_DOCS") == "1"
 app = FastAPI(
     title="Ticket API",
-    version="2.4.0",
+    version="2.5.0",
     lifespan=lifespan,
     docs_url="/docs" if docs else None,
     redoc_url=None,
@@ -48,7 +50,7 @@ if origins:
         CORSMiddleware,
         allow_origins=origins,
         allow_methods=["GET", "POST", "PATCH"],
-        expose_headers=["Retry-After", "Server-Timing"],
+        expose_headers=["Retry-After", "Server-Timing", "X-Request-ID"],
         allow_headers=["Authorization", "Content-Type"],
     )
 
@@ -63,8 +65,16 @@ async def security_headers(request: Request, call_next) -> Response:
     return response
 
 
-for module in (system, auth, tickets, ai, agent, knowledge):
+for module in (system, auth, tickets, ai, agent, knowledge, ops):
     app.include_router(module.router)
+
+# Day 18: request id, http_request log line and metrics for every request (outermost app
+# middleware), and
+# OpenTelemetry server and database spans (exported only when OTEL_EXPORTER_OTLP_ENDPOINT is set).
+app.add_middleware(RequestTelemetry)
+tracing.configure_provider()
+tracing.instrument_app(app)
+tracing.instrument_engines(database.engine, database.async_engine.sync_engine)
 
 
 def custom_openapi() -> dict:

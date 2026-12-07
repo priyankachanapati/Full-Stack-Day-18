@@ -13,7 +13,7 @@ from ticket_api.agent import approvals as agent_approvals
 from ticket_api.agent import audit as agent_audit
 from ticket_api.agent import executor as agent_executor
 from ticket_api.agent import runner as agent_runner
-from ticket_api.dependencies import AgentClient, AgentConfig, Db, Now, get_now
+from ticket_api.dependencies import AgentClient, AgentConfig, Db, Now, UsageLog, get_now
 from ticket_api.security import CurrentUser
 
 router = APIRouter(tags=["agent"])
@@ -49,13 +49,16 @@ async def agent_ask(
     user: CurrentUser,
     client: AgentClient,
     settings: AgentConfig,
+    recorder: UsageLog,
 ) -> schemas.AgentAskResponse:
     """Runs the Ticket Assistant for the signed-in person. Read tools run directly; a comment is
     only proposed (status approval_required) and needs the person's decision."""
     if client is None:
         raise errors.ServiceUnavailable("The Ticket Assistant is not configured on this server.")
     history = [m.model_dump() for m in data.history]
-    reply = await agent_runner.ask(db, user, data.message, history, client, settings, get_now)
+    reply = await agent_runner.ask(
+        db, user, data.message, history, client, settings, get_now, recorder
+    )
     return schemas.AgentAskResponse(
         trace_id=reply.trace_id,
         status=reply.status,

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Ticket API",
-    "version": "2.4.0"
+    "version": "2.5.0"
   },
   "paths": {
     "/health": {
@@ -12,6 +12,37 @@
         ],
         "summary": "Health",
         "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "A critical dependency is unreachable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health/live": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Live",
+        "operationId": "live_health_live_get",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -1638,6 +1669,77 @@
           }
         ]
       }
+    },
+    "/ops/llm-usage": {
+      "get": {
+        "tags": [
+          "ops"
+        ],
+        "summary": "Llm Usage",
+        "description": "Requests, errors, tokens, latency and estimated cost per UTC day and model.",
+        "operationId": "llm_usage_ops_llm_usage_get",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 90,
+              "minimum": 1,
+              "default": 7,
+              "title": "Days"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LlmUsageReport"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2122,14 +2224,37 @@
         "properties": {
           "status": {
             "type": "string",
+            "enum": [
+              "ok",
+              "unavailable"
+            ],
             "title": "Status"
+          },
+          "checks": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "unreachable"
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checks"
           }
         },
         "type": "object",
         "required": [
           "status"
         ],
-        "title": "Health"
+        "title": "Health",
+        "description": "Day 18: `checks` lists each critical dependency (only on /health, not on /health/live)."
       },
       "KnowledgeReindex": {
         "properties": {
@@ -2153,6 +2278,146 @@
           "model"
         ],
         "title": "KnowledgeReindex"
+      },
+      "LlmUsageDay": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "title": "Day"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "requests": {
+            "type": "integer",
+            "title": "Requests"
+          },
+          "errors": {
+            "type": "integer",
+            "title": "Errors"
+          },
+          "input_tokens": {
+            "type": "integer",
+            "title": "Input Tokens"
+          },
+          "output_tokens": {
+            "type": "integer",
+            "title": "Output Tokens"
+          },
+          "avg_latency_ms": {
+            "type": "integer",
+            "title": "Avg Latency Ms"
+          },
+          "max_latency_ms": {
+            "type": "integer",
+            "title": "Max Latency Ms"
+          },
+          "estimated_cost_usd": {
+            "type": "number",
+            "title": "Estimated Cost Usd"
+          },
+          "priced": {
+            "type": "boolean",
+            "title": "Priced"
+          }
+        },
+        "type": "object",
+        "required": [
+          "day",
+          "model",
+          "requests",
+          "errors",
+          "input_tokens",
+          "output_tokens",
+          "avg_latency_ms",
+          "max_latency_ms",
+          "estimated_cost_usd",
+          "priced"
+        ],
+        "title": "LlmUsageDay"
+      },
+      "LlmUsageReport": {
+        "properties": {
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          },
+          "since": {
+            "type": "string",
+            "title": "Since"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/LlmUsageDay"
+            },
+            "type": "array",
+            "title": "Rows"
+          },
+          "total_tokens": {
+            "type": "integer",
+            "title": "Total Tokens"
+          },
+          "total_estimated_cost_usd": {
+            "type": "number",
+            "title": "Total Estimated Cost Usd"
+          },
+          "pricing_source": {
+            "type": "string",
+            "title": "Pricing Source"
+          },
+          "pricing_read_on": {
+            "type": "string",
+            "title": "Pricing Read On"
+          },
+          "pricing_note": {
+            "type": "string",
+            "title": "Pricing Note"
+          },
+          "prices": {
+            "items": {
+              "$ref": "#/components/schemas/ModelPrice"
+            },
+            "type": "array",
+            "title": "Prices"
+          }
+        },
+        "type": "object",
+        "required": [
+          "days",
+          "since",
+          "rows",
+          "total_tokens",
+          "total_estimated_cost_usd",
+          "pricing_source",
+          "pricing_read_on",
+          "pricing_note",
+          "prices"
+        ],
+        "title": "LlmUsageReport"
+      },
+      "ModelPrice": {
+        "properties": {
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "input_usd_per_million": {
+            "type": "number",
+            "title": "Input Usd Per Million"
+          },
+          "output_usd_per_million": {
+            "type": "number",
+            "title": "Output Usd Per Million"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "input_usd_per_million",
+          "output_usd_per_million"
+        ],
+        "title": "ModelPrice"
       },
       "SimilarTicket": {
         "properties": {
