@@ -1,0 +1,20 @@
+# Day 18: only what the image needs goes into the build context. Never secrets or local data.
+.env
+.env.*
+!.env.example
+.venv
+**/__pycache__
+.pytest_cache
+.ruff_cache
+.coverage
+htmlcov
+*.db
+*.sqlite
+knowledge-db
+tests
+eval
+perf
+debug-lab
+agent_eval
+docs
+README.md

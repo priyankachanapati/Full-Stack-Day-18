@@ -1,0 +1,15 @@
+# 2026-12-07T06:03:18Z Grafana data sources (provisioned) and the read-only dashboard role
+prometheus health: OK - Successfully queried the Prometheus API.
+llm-usage-db health: OK - Database Connection OK
+jaeger health: OK - Data source is working
+
+query as grafana_reader: SELECT count(*) FROM llm_usage
+  -> [[6]]
+query as grafana_reader: SELECT count(*) FROM tickets
+  -> db query error: pq: permission denied for table tickets
+query as grafana_reader: SELECT count(*) FROM users
+  -> db query error: pq: permission denied for table users
+query as grafana_reader: SELECT count(*) FROM comments
+  -> db query error: pq: permission denied for table comments
+query as grafana_reader: SELECT count(*) FROM ai_triage_log
+  -> db query error: pq: permission denied for table ai_triage_log

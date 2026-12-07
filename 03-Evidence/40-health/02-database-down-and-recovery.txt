@@ -1,0 +1,17 @@
+## 05:57:25 before: {"status":"ok","checks":{"database":"ok"}} HTTP 200
+## 05:57:25 docker compose stop db
+ Container ticket-app-db-1 Stopped 
+05:57:26 /health -> {"status":"unavailable","checks":{"database":"unreachable"}} HTTP 503 in 2.011543s  /health/live -> HTTP 200
+05:57:36 /health -> {"status":"unavailable","checks":{"database":"unreachable"}} HTTP 503 in 2.018614s  /health/live -> HTTP 200
+05:57:46 /health -> {"status":"unavailable","checks":{"database":"unreachable"}} HTTP 503 in 1.990731s  /health/live -> HTTP 200
+05:57:56 docker health status of api: healthy
+05:58:11 docker health status of api after more failed checks: unhealthy
+## 05:58:11 docker compose start db
+ Container ticket-app-db-1 Started 
+05:58:12 /health -> {"status":"unavailable","checks":{"database":"unreachable"}} HTTP 503
+05:58:16 /health -> {"status":"ok","checks":{"database":"ok"}} HTTP 200
+05:58:28 docker health status of api: healthy
+
+## API log lines for the failed checks (JSON)
+{"ts": "2026-12-07T05:58:09.054+00:00", "level": "WARNING", "logger": "ticket_api.health", "event": "health_check_failed", "dependency": "database", "error_type": "TimeoutError", "request_id": "d96149b4f2d246828910d7d1d68118fc"}
+{"ts": "2026-12-07T05:58:12.162+00:00", "level": "WARNING", "logger": "ticket_api.health", "event": "health_check_failed", "dependency": "database", "error_type": "OperationalError", "request_id": "67d383d73a874a8fb4d700bbdb6d643b"}
