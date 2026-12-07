@@ -26,7 +26,10 @@ from ticket_api.models import LlmUsage
 from ticket_api.observability.llm import UsageRecorder
 
 URL = os.getenv("TEST_POSTGRES_URL", "")
-pytestmark = pytest.mark.skipif(not URL, reason="TEST_POSTGRES_URL is not set")
+# CI sets REQUIRE_POSTGRES=1: there a missing URL is a failure, never a silent skip.
+pytestmark = pytest.mark.skipif(
+    not URL and os.getenv("REQUIRE_POSTGRES") != "1", reason="TEST_POSTGRES_URL is not set"
+)
 TABLES = {"users", "tickets", "comments", "ai_triage_log", "agent_actions", "agent_tool_calls"}
 
 
