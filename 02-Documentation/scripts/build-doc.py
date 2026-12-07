@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 REPO = "https://github.com/priyankachanapati/Full-Stack-Day-18"
 BRANCH = "001-cicd-docker-observability"
 PR = f"{REPO}/pull/1"
+VIDEO = "https://drive.google.com/file/d/1MZdFdXkhJUI6R8PyxPHxRDBV9ubZVqV9/view"  # private Drive copy of the demo
 RUNS = {
     1: ("47761717481", "f3b11f5", "failure – job set-up: `setup-uv@v10` tag does not exist; gitleaks lacked PR read access"),
     2: ("47762187846", "87efef4", "success – all 6 jobs green (8 min 40 s)"),
@@ -119,7 +120,7 @@ A(table(["Item", "Detail"], [
     ["Pull request", f'<a href="{PR}">PR #1</a> – open, not merged (merge only with my approval)'],
     ["Final CI run", f'{run_link(6)} – all six jobs green on commit <code>{RUNS[6][1]}</code>'],
     ["Deployment", "Local Docker Compose (http://127.0.0.1:8090); no cloud deployment (see section 13)"],
-    ["Demo recording", link("03-Evidence/70-demo/Day-18-FS10-demo.webm", "Day-18-FS10-demo.webm") + " (67 s, no captions)"],
+    ["Demo recording", f'<a href="{VIDEO}">Drive video</a> (private; 67 s, no captions) and ' + link("03-Evidence/70-demo/Day-18-FS10-demo.webm", "Day-18-FS10-demo.webm") + " in the repository"],
 ], [110, 358]))
 
 # 1 overview
@@ -312,7 +313,7 @@ A(figure("03-Evidence/10-tests/01-full-regression.png", "final local regression 
 # 11 runbook + demo
 A(h1("11. Runbook and Demo"))
 A(p(f"The runbook ({link('01-Code/RUNBOOK.md')}) covers the service list and ports, the first start from a clean clone, stop/start/restart/deploy, where the logs are and the queries for them, a troubleshooting table (missing <code>.env</code>, port in use, API unhealthy, 502 from the proxy, migrations, AI unavailable, Grafana empty), backup and restore of the database, the CI pipeline, and the steps for a later Azure Container Apps deployment."))
-A(p(f"Demo: {link('03-Evidence/70-demo/Day-18-FS10-demo.webm', 'Day-18-FS10-demo.webm')} (67 s, recorded with Playwright from the running Compose stack, no captions): sign-in, creating a ticket and asking the AI for a triage suggestion (real model, 831 tokens), the health endpoint, the Grafana dashboard and the Jaeger trace of exactly that triage request."))
+A(p(f"Demo: <a href=\"{VIDEO}\">video in my Drive</a> (private until I share it) and {link('03-Evidence/70-demo/Day-18-FS10-demo.webm', 'Day-18-FS10-demo.webm')} (67 s, recorded with Playwright from the running Compose stack, no captions): sign-in, creating a ticket and asking the AI for a triage suggestion (real model, 831 tokens), the health endpoint, the Grafana dashboard and the Jaeger trace of exactly that triage request."))
 A(figure("03-Evidence/70-demo/01-ai-triage-in-compose-app.png", "frame from the demo: AI triage suggestion in the application running in Compose", "live, real model"))
 
 # 12 traceability
