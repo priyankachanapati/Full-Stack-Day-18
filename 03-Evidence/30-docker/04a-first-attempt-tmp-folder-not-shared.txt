@@ -1,0 +1,17 @@
+# 2026-12-07T06:11:42Z clean clone test (new folder, docker build --no-cache, fresh volumes, project ticket-clean)
+$ git clone --branch 001-cicd-docker-observability https://github.com/priyankachanapati/Full-Stack-Day-18.git
+f3b11f5 CI: GitHub Actions workflow (pull requests and pushes to main): ruff + format + pytest with coverage gate, PostgreSQL service job, oxlint/tsc/vitest/build, Playwright, gitleaks and tracked-file check, then Docker image builds (GHA layer cache), compose up and smoke/outage test; Postgres tests required in CI; local Playwright 15/15
+$ ./deploy/init-env.sh
+Created .env (mode 600) with new random secrets.
+(ports moved to 180xx in .env because the first stack is still running)
+$ docker compose -p ticket-clean build --no-cache
+docker compose -p ticket-clean build --no-cache > /dev/null 2>&1  0.45s user 0.50s system 0% cpu 1:50.07 total
+$ docker compose -p ticket-clean --profile observability up -d --wait
+ Container ticket-clean-jaeger-1 interrupted by the failure of Container ticket-clean-prometheus-1 
+ Container ticket-clean-db-1 interrupted by the failure of Container ticket-clean-prometheus-1 
+Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: error mounting "/private/tmp/claude-501/s/564853691633/scratchpad/clean-clone/repo/01-Code/deploy/prometheus/prometheus.yml" to rootfs at "/etc/prometheus/prometheus.yml": mount src=/private/tmp/claude-501/s/564853691633/scratchpad/clean-clone/repo/01-Code/deploy/prometheus/prometheus.yml, dst=/etc/prometheus/prometheus.yml, dstFd=/proc/thread-self/fd/11, flags=MS_BIND|MS_REC: not a directory: Are you trying to mount a directory onto a file (or vice-versa)? Check if the specified host path exists and is the expected type
+docker compose -p ticket-clean --profile observability up -d --wait 2>&1  0.05s user 0.03s system 26% cpu 0.341 total
+tail -3  0.00s user 0.00s system 1% cpu 0.341 total
+SERVICE   STATUS    PORTS
+$ seed + health through web
+service "api" is not running

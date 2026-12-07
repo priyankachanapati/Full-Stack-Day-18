@@ -1,0 +1,44 @@
+# 2026-12-07T06:18:48Z image sizes: build stages vs final runtime stages (same Dockerfiles)
+ticket-api:build-stage  1.21GB
+ticket-api:local  1.15GB
+ticket-web:build-stage  442MB
+ticket-web:local  82MB
+
+## API runtime image: largest parts
+583M	/app/.venv
+88M	/home/app/.cache/chroma
+  119 MB /app/.venv/lib/python3.12/site-packages/kubernetes
+   63 MB /app/.venv/lib/python3.12/site-packages/onnxruntime
+   51 MB /app/.venv/lib/python3.12/site-packages/chromadb_rust_bindings
+   39 MB /app/.venv/lib/python3.12/site-packages/numpy
+   29 MB /app/.venv/lib/python3.12/site-packages/sqlalchemy
+(kubernetes is a dependency of chromadb, unused in embedded mode; the model archive is removed after extraction)
+
+## offline: the knowledge-base model works without network (docker run --network none)
+embedding dimensions: 384
+
+## what the runtime image does NOT contain
+  uv: absent
+  gcc: absent
+  tests folder: absent
+  .env file: absent
+  uv cache: absent
+  node in web image: absent
+
+## users
+uid=10001(app) gid=10001(app) groups=10001(app)
+uid=101(nginx) gid=101(nginx) groups=101(nginx),101(nginx)
+
+## environment baked into the API image (GPG_KEY is the public CPython release-signing key id)
+PATH=/app/.venv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+LANG=C.UTF-8
+GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305
+PYTHON_VERSION=3.12.16
+PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c
+PYTHONPATH=/app/src
+PYTHONUNBUFFERED=1
+PYTHONDONTWRITEBYTECODE=1
+HOME=/home/app
+KNOWLEDGE_DIR=/app/data/knowledge-db
+
+## image history lines mentioning secret/password/api_key/token: 0

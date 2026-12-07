@@ -21,15 +21,18 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # works offline and the first request is not slow. BAKE_EMBEDDING_MODEL=0 skips it (KNOWLEDGE_ENABLED=0).
 ARG BAKE_EMBEDDING_MODEL=1
 RUN mkdir -p /models && if [ "$BAKE_EMBEDDING_MODEL" = "1" ]; then \
-      HOME=/models /app/.venv/bin/python -c "from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2 as M; M(preferred_providers=['CPUExecutionProvider'])(['warm up'])"; \
-    fi
+      HOME=/models /app/.venv/bin/python -c "from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2 as M; M(preferred_providers=['CPUExecutionProvider'])(['warm up'])" \
+      && rm -f /models/.cache/chroma/onnx_models/*/onnx.tar.gz; \
+    fi \
+ && mkdir -p /models/.cache/chroma
+# (the 83 MB archive is removed after extraction: ChromaDB only checks the extracted files)
 
 FROM ${PYTHON_IMAGE} AS runtime
 RUN groupadd --system --gid 10001 app \
  && useradd --system --uid 10001 --gid app --home-dir /home/app --create-home --shell /usr/sbin/nologin app
 WORKDIR /app
 COPY --from=build /app/.venv /app/.venv
-COPY --from=build --chown=app:app /models/ /home/app/
+COPY --from=build --chown=app:app /models/.cache/chroma /home/app/.cache/chroma
 COPY alembic.ini ./
 COPY migrations ./migrations
 COPY src ./src

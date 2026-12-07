@@ -1,0 +1,35 @@
+# 2026-12-07T06:14:22Z clean clone test (new folder ~/day18-clean-clone, docker build --no-cache, fresh volumes, Compose project ticket-clean)
+$ git clone --branch 001-cicd-docker-observability https://github.com/priyankachanapati/Full-Stack-Day-18.git repo
+87efef4 CI fix: pin setup-uv to v10.4.2 (no major tag exists); give the gitleaks
+$ ./deploy/init-env.sh
+Created .env (mode 600) with new random secrets.
+(ports moved to 18xxx/1xxxx in .env because the first stack is still running)
+$ docker compose -p ticket-clean build --no-cache
+exit 0 after 105 s
+$ docker compose -p ticket-clean --profile observability up -d --wait
+ Container ticket-clean-jaeger-1 Healthy 
+ Container ticket-clean-web-1 Healthy 
+after 17 s
+SERVICE      STATUS                    PORTS
+api          Up 11 seconds (healthy)   127.0.0.1:18070->8000/tcp
+db           Up 16 seconds (healthy)   5432/tcp
+grafana      Up 16 seconds             127.0.0.1:13300->3000/tcp
+jaeger       Up 16 seconds             4317-4318/tcp, 5778-5779/tcp, 9411/tcp, 13132-13133/tcp, 14250/tcp, 14268/tcp, 127.0.0.1:26686->16686/tcp
+prometheus   Up 16 seconds             127.0.0.1:19090->9090/tcp
+web          Up 5 seconds (healthy)    127.0.0.1:18090->8080/tcp
+$ seed (SEED_PASSWORD from .env) and health through the web container
+Seeded.
+{"status":"ok","checks":{"database":"ok"}} HTTP 200
+$ WEB_PORT=18090 python3 -I deploy/traffic.py
+round 1
+  list tickets 200
+  dashboard 200
+  create ticket 201 9
+  similar tickets 200
+  knowledge search 200
+  deliberate 404 (unknown ticket) 404
+  deliberate 422 (empty title) 422
+  deliberate 401 (bad token) 401
+  /ops/llm-usage 200 total tokens 0 estimated USD 0.0
+$ docker compose -p ticket-clean --profile observability down -v
+ Network ticket-clean_default Removed 
