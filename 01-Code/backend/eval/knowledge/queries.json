@@ -1,0 +1,15 @@
+{
+  "note": "Written before the first evaluation run. relevant_areas = problem areas whose fix would help; a query is relevant when the top-1 suggestion is in one of them.",
+  "queries": [
+    {"id": "Q1", "text": "my remote access keeps cutting out and I have to reconnect all the time", "relevant_areas": ["vpn"]},
+    {"id": "Q2", "text": "paper stuck in the copier again", "relevant_areas": ["printer"]},
+    {"id": "Q3", "text": "I changed my password and now I am locked out", "relevant_areas": ["account"]},
+    {"id": "Q4", "text": "switched to a new mobile and the two-factor app is empty", "relevant_areas": ["mfa"]},
+    {"id": "Q5", "text": "no new mails are coming into my inbox", "relevant_areas": ["email"]},
+    {"id": "Q6", "text": "second screen stays dark when plugged into the dock", "relevant_areas": ["display"]},
+    {"id": "Q7", "text": "people in the call cannot hear me speaking", "relevant_areas": ["meetings"]},
+    {"id": "Q8", "text": "notebook battery empty very quickly", "relevant_areas": ["power"]},
+    {"id": "Q9", "text": "permission denied when I open a folder on the network share", "relevant_areas": ["shared-drive"]},
+    {"id": "Q10", "text": "pc got really sluggish since the latest patch", "relevant_areas": ["performance"]}
+  ]
+}

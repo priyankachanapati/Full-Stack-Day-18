@@ -1,0 +1,30 @@
+{
+  // Day 17 (FS09): VS Code Python debugger. Open the 01-Code folder in VS Code.
+  // backend/.env.debug (git-ignored) holds JWT_SECRET, DATABASE_URL and the throwaway SEED_PASSWORD;
+  // create it with backend/debug-lab/prepare.sh.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Ticket API (uvicorn, debug database)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["ticket_api.main:app", "--port", "8060"],
+      "cwd": "${workspaceFolder}/backend",
+      "python": "${workspaceFolder}/backend/.venv/bin/python",
+      "env": { "PYTHONPATH": "${workspaceFolder}/backend/src" },
+      "envFile": "${workspaceFolder}/backend/.env.debug",
+      "justMyCode": true
+    },
+    {
+      "name": "pytest: current file",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["${file}", "-q"],
+      "cwd": "${workspaceFolder}/backend",
+      "python": "${workspaceFolder}/backend/.venv/bin/python",
+      "justMyCode": false
+    }
+  ]
+}

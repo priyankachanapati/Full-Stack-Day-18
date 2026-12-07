@@ -1,0 +1,33 @@
+.DS_Store
+**/.venv/
+**/node_modules/
+**/dist/
+**/.env
+**/.env.*
+!**/.env.example
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+**/.coverage
+**/*.db
+*.pyc
+!**/.env.development
+**/*knowledge-check*
+**/test-results/
+**/playwright-report/
+**/eval/results/raw/
+**/.mcp-token
+**/inspector-demo/
+**/live-demo/
+# Day 16: Playwright HTML reports embed step values, including the throwaway e2e password; keep them local
+03-Evidence/10-e2e/run-*/html-report/*
+!03-Evidence/10-e2e/run-*/html-report/results.json
+
+# Day 17: debugging lab database and VS Code launch secrets
+**/debug-lab/data/
+**/vscode-driver/state/
+.vsd/
+**/knowledge-db/
+# Day 17: Playwright HTML reports embed typed values (throwaway e2e password); keep them local
+03-Evidence/30-e2e/run-*/html-report/*
+!03-Evidence/30-e2e/run-*/html-report/results.json

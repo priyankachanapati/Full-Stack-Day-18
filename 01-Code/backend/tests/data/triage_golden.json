@@ -1,0 +1,1302 @@
+{
+ "auth error": {
+  "attempts": 1,
+  "calls": [
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ]
+  ],
+  "error_kind": "auth",
+  "invalid_outputs": 0,
+  "latency_ms": 250,
+  "log": {
+   "attempts": 1,
+   "emails_masked": 1,
+   "error_kind": "auth",
+   "input_tokens": 0,
+   "invalid_outputs": 0,
+   "latency_ms": 250,
+   "model": "fake-model",
+   "output_tokens": 0,
+   "phones_masked": 1,
+   "prompt_version": "triage-v1",
+   "provider": "fake",
+   "status": "unavailable"
+  },
+  "masked": [
+   1,
+   1
+  ],
+  "model": "fake-model",
+  "prompt_version": "triage-v1",
+  "provider": "fake",
+  "raw_errors": [],
+  "reply_sha256": null,
+  "request_id_length": 32,
+  "status": "unavailable",
+  "suggestion": null,
+  "usage": [
+   0,
+   0
+  ],
+  "waits": []
+ },
+ "bad request": {
+  "attempts": 1,
+  "calls": [
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ]
+  ],
+  "error_kind": "bad_request",
+  "invalid_outputs": 0,
+  "latency_ms": 250,
+  "log": {
+   "attempts": 1,
+   "emails_masked": 1,
+   "error_kind": "bad_request",
+   "input_tokens": 0,
+   "invalid_outputs": 0,
+   "latency_ms": 250,
+   "model": "fake-model",
+   "output_tokens": 0,
+   "phones_masked": 1,
+   "prompt_version": "triage-v1",
+   "provider": "fake",
+   "status": "unavailable"
+  },
+  "masked": [
+   1,
+   1
+  ],
+  "model": "fake-model",
+  "prompt_version": "triage-v1",
+  "provider": "fake",
+  "raw_errors": [],
+  "reply_sha256": null,
+  "request_id_length": 32,
+  "status": "unavailable",
+  "suggestion": null,
+  "usage": [
+   0,
+   0
+  ],
+  "waits": []
+ },
+ "invalid then timeout then valid": {
+  "attempts": 3,
+  "calls": [
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ],
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    },
+    {
+     "content": "oops",
+     "role": "assistant"
+    },
+    {
+     "content": "That answer not valid JSON (Expecting value). Answer again with JSON only, matching the schema exactly.",
+     "role": "user"
+    }
+   ],
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    },
+    {
+     "content": "oops",
+     "role": "assistant"
+    },
+    {
+     "content": "That answer not valid JSON (Expecting value). Answer again with JSON only, matching the schema exactly.",
+     "role": "user"
+    }
+   ]
+  ],
+  "error_kind": null,
+  "invalid_outputs": 1,
+  "latency_ms": 250,
+  "log": {
+   "attempts": 3,
+   "emails_masked": 1,
+   "error_kind": null,
+   "input_tokens": 200,
+   "invalid_outputs": 1,
+   "latency_ms": 250,
+   "model": "fake-model",
+   "output_tokens": 80,
+   "phones_masked": 1,
+   "prompt_version": "triage-v1",
+   "provider": "fake",
+   "status": "ok"
+  },
+  "masked": [
+   1,
+   1
+  ],
+  "model": "fake-model",
+  "prompt_version": "triage-v1",
+  "provider": "fake",
+  "raw_errors": [
+   "not valid JSON (Expecting value)"
+  ],
+  "reply_sha256": "cb3d74a23cc1fa899ab555290524a6d73479cd457110de18736095ed6a2dd696",
+  "request_id_length": 32,
+  "status": "ok",
+  "suggestion": {
+   "category": "hardware",
+   "confidence": 0.9,
+   "priority": "high",
+   "reason": "A device that does not start stops the person working.",
+   "reply": "Sorry your laptop will not start. Please hold the power button for 15 seconds."
+  },
+  "usage": [
+   200,
+   80
+  ],
+  "waits": [
+   0.5
+  ]
+ },
+ "invalid then valid": {
+  "attempts": 2,
+  "calls": [
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ],
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    },
+    {
+     "content": "oops",
+     "role": "assistant"
+    },
+    {
+     "content": "That answer not valid JSON (Expecting value). Answer again with JSON only, matching the schema exactly.",
+     "role": "user"
+    }
+   ]
+  ],
+  "error_kind": null,
+  "invalid_outputs": 1,
+  "latency_ms": 250,
+  "log": {
+   "attempts": 2,
+   "emails_masked": 1,
+   "error_kind": null,
+   "input_tokens": 200,
+   "invalid_outputs": 1,
+   "latency_ms": 250,
+   "model": "fake-model",
+   "output_tokens": 80,
+   "phones_masked": 1,
+   "prompt_version": "triage-v1",
+   "provider": "fake",
+   "status": "ok"
+  },
+  "masked": [
+   1,
+   1
+  ],
+  "model": "fake-model",
+  "prompt_version": "triage-v1",
+  "provider": "fake",
+  "raw_errors": [
+   "not valid JSON (Expecting value)"
+  ],
+  "reply_sha256": "cb3d74a23cc1fa899ab555290524a6d73479cd457110de18736095ed6a2dd696",
+  "request_id_length": 32,
+  "status": "ok",
+  "suggestion": {
+   "category": "hardware",
+   "confidence": 0.9,
+   "priority": "high",
+   "reason": "A device that does not start stops the person working.",
+   "reply": "Sorry your laptop will not start. Please hold the power button for 15 seconds."
+  },
+  "usage": [
+   200,
+   80
+  ],
+  "waits": []
+ },
+ "invalid twice": {
+  "attempts": 2,
+  "calls": [
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ],
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    },
+    {
+     "content": "oops",
+     "role": "assistant"
+    },
+    {
+     "content": "That answer not valid JSON (Expecting value). Answer again with JSON only, matching the schema exactly.",
+     "role": "user"
+    }
+   ]
+  ],
+  "error_kind": "invalid_output",
+  "invalid_outputs": 2,
+  "latency_ms": 250,
+  "log": {
+   "attempts": 2,
+   "emails_masked": 1,
+   "error_kind": "invalid_output",
+   "input_tokens": 200,
+   "invalid_outputs": 2,
+   "latency_ms": 250,
+   "model": "fake-model",
+   "output_tokens": 80,
+   "phones_masked": 1,
+   "prompt_version": "triage-v1",
+   "provider": "fake",
+   "status": "unavailable"
+  },
+  "masked": [
+   1,
+   1
+  ],
+  "model": "fake-model",
+  "prompt_version": "triage-v1",
+  "provider": "fake",
+  "raw_errors": [
+   "not valid JSON (Expecting value)",
+   "does not match the schema (category: Field required; priority: Field required; reply: Field required; reason: Field required; confidence: Field required)"
+  ],
+  "reply_sha256": null,
+  "request_id_length": 32,
+  "status": "unavailable",
+  "suggestion": null,
+  "usage": [
+   200,
+   80
+  ],
+  "waits": []
+ },
+ "model invalid then provider schema failure": {
+  "attempts": 2,
+  "calls": [
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ],
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    },
+    {
+     "content": "oops",
+     "role": "assistant"
+    },
+    {
+     "content": "That answer not valid JSON (Expecting value). Answer again with JSON only, matching the schema exactly.",
+     "role": "user"
+    }
+   ]
+  ],
+  "error_kind": "invalid_output",
+  "invalid_outputs": 2,
+  "latency_ms": 250,
+  "log": {
+   "attempts": 2,
+   "emails_masked": 1,
+   "error_kind": "invalid_output",
+   "input_tokens": 100,
+   "invalid_outputs": 2,
+   "latency_ms": 250,
+   "model": "fake-model",
+   "output_tokens": 40,
+   "phones_masked": 1,
+   "prompt_version": "triage-v1",
+   "provider": "fake",
+   "status": "unavailable"
+  },
+  "masked": [
+   1,
+   1
+  ],
+  "model": "fake-model",
+  "prompt_version": "triage-v1",
+  "provider": "fake",
+  "raw_errors": [
+   "not valid JSON (Expecting value)"
+  ],
+  "reply_sha256": null,
+  "request_id_length": 32,
+  "status": "unavailable",
+  "suggestion": null,
+  "usage": [
+   100,
+   40
+  ],
+  "waits": []
+ },
+ "no provider configured": {
+  "attempts": 0,
+  "calls": [],
+  "error_kind": "not_configured",
+  "invalid_outputs": 0,
+  "latency_ms": 0,
+  "log": {
+   "attempts": 0,
+   "emails_masked": 1,
+   "error_kind": "not_configured",
+   "input_tokens": 0,
+   "invalid_outputs": 0,
+   "latency_ms": 0,
+   "model": "none",
+   "output_tokens": 0,
+   "phones_masked": 1,
+   "prompt_version": "triage-v1",
+   "provider": "none",
+   "status": "unavailable"
+  },
+  "masked": [
+   1,
+   1
+  ],
+  "model": "none",
+  "prompt_version": "triage-v1",
+  "provider": "none",
+  "raw_errors": [],
+  "reply_sha256": null,
+  "request_id_length": 32,
+  "status": "unavailable",
+  "suggestion": null,
+  "usage": [
+   0,
+   0
+  ],
+  "waits": []
+ },
+ "not retryable unavailable": {
+  "attempts": 1,
+  "calls": [
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ]
+  ],
+  "error_kind": "unavailable",
+  "invalid_outputs": 0,
+  "latency_ms": 250,
+  "log": {
+   "attempts": 1,
+   "emails_masked": 1,
+   "error_kind": "unavailable",
+   "input_tokens": 0,
+   "invalid_outputs": 0,
+   "latency_ms": 250,
+   "model": "fake-model",
+   "output_tokens": 0,
+   "phones_masked": 1,
+   "prompt_version": "triage-v1",
+   "provider": "fake",
+   "status": "unavailable"
+  },
+  "masked": [
+   1,
+   1
+  ],
+  "model": "fake-model",
+  "prompt_version": "triage-v1",
+  "provider": "fake",
+  "raw_errors": [],
+  "reply_sha256": null,
+  "request_id_length": 32,
+  "status": "unavailable",
+  "suggestion": null,
+  "usage": [
+   0,
+   0
+  ],
+  "waits": []
+ },
+ "provider schema failure then model invalid": {
+  "attempts": 2,
+  "calls": [
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ],
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ]
+  ],
+  "error_kind": "invalid_output",
+  "invalid_outputs": 2,
+  "latency_ms": 250,
+  "log": {
+   "attempts": 2,
+   "emails_masked": 1,
+   "error_kind": "invalid_output",
+   "input_tokens": 100,
+   "invalid_outputs": 2,
+   "latency_ms": 250,
+   "model": "fake-model",
+   "output_tokens": 40,
+   "phones_masked": 1,
+   "prompt_version": "triage-v1",
+   "provider": "fake",
+   "status": "unavailable"
+  },
+  "masked": [
+   1,
+   1
+  ],
+  "model": "fake-model",
+  "prompt_version": "triage-v1",
+  "provider": "fake",
+  "raw_errors": [
+   "not valid JSON (Expecting value)"
+  ],
+  "reply_sha256": null,
+  "request_id_length": 32,
+  "status": "unavailable",
+  "suggestion": null,
+  "usage": [
+   100,
+   40
+  ],
+  "waits": []
+ },
+ "provider schema failure then valid": {
+  "attempts": 2,
+  "calls": [
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ],
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ]
+  ],
+  "error_kind": null,
+  "invalid_outputs": 1,
+  "latency_ms": 250,
+  "log": {
+   "attempts": 2,
+   "emails_masked": 1,
+   "error_kind": null,
+   "input_tokens": 100,
+   "invalid_outputs": 1,
+   "latency_ms": 250,
+   "model": "fake-model",
+   "output_tokens": 40,
+   "phones_masked": 1,
+   "prompt_version": "triage-v1",
+   "provider": "fake",
+   "status": "ok"
+  },
+  "masked": [
+   1,
+   1
+  ],
+  "model": "fake-model",
+  "prompt_version": "triage-v1",
+  "provider": "fake",
+  "raw_errors": [],
+  "reply_sha256": "cb3d74a23cc1fa899ab555290524a6d73479cd457110de18736095ed6a2dd696",
+  "request_id_length": 32,
+  "status": "ok",
+  "suggestion": {
+   "category": "hardware",
+   "confidence": 0.9,
+   "priority": "high",
+   "reason": "A device that does not start stops the person working.",
+   "reply": "Sorry your laptop will not start. Please hold the power button for 15 seconds."
+  },
+  "usage": [
+   100,
+   40
+  ],
+  "waits": []
+ },
+ "provider schema failure twice": {
+  "attempts": 2,
+  "calls": [
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ],
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ]
+  ],
+  "error_kind": "invalid_output",
+  "invalid_outputs": 2,
+  "latency_ms": 250,
+  "log": {
+   "attempts": 2,
+   "emails_masked": 1,
+   "error_kind": "invalid_output",
+   "input_tokens": 0,
+   "invalid_outputs": 2,
+   "latency_ms": 250,
+   "model": "fake-model",
+   "output_tokens": 0,
+   "phones_masked": 1,
+   "prompt_version": "triage-v1",
+   "provider": "fake",
+   "status": "unavailable"
+  },
+  "masked": [
+   1,
+   1
+  ],
+  "model": "fake-model",
+  "prompt_version": "triage-v1",
+  "provider": "fake",
+  "raw_errors": [],
+  "reply_sha256": null,
+  "request_id_length": 32,
+  "status": "unavailable",
+  "suggestion": null,
+  "usage": [
+   0,
+   0
+  ],
+  "waits": []
+ },
+ "rate limit with long retry-after": {
+  "attempts": 2,
+  "calls": [
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ],
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ]
+  ],
+  "error_kind": null,
+  "invalid_outputs": 0,
+  "latency_ms": 250,
+  "log": {
+   "attempts": 2,
+   "emails_masked": 1,
+   "error_kind": null,
+   "input_tokens": 100,
+   "invalid_outputs": 0,
+   "latency_ms": 250,
+   "model": "fake-model",
+   "output_tokens": 40,
+   "phones_masked": 1,
+   "prompt_version": "triage-v1",
+   "provider": "fake",
+   "status": "ok"
+  },
+  "masked": [
+   1,
+   1
+  ],
+  "model": "fake-model",
+  "prompt_version": "triage-v1",
+  "provider": "fake",
+  "raw_errors": [],
+  "reply_sha256": "cb3d74a23cc1fa899ab555290524a6d73479cd457110de18736095ed6a2dd696",
+  "request_id_length": 32,
+  "status": "ok",
+  "suggestion": {
+   "category": "hardware",
+   "confidence": 0.9,
+   "priority": "high",
+   "reason": "A device that does not start stops the person working.",
+   "reply": "Sorry your laptop will not start. Please hold the power button for 15 seconds."
+  },
+  "usage": [
+   100,
+   40
+  ],
+  "waits": [
+   10.0
+  ]
+ },
+ "rate limit with retry-after": {
+  "attempts": 2,
+  "calls": [
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ],
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ]
+  ],
+  "error_kind": null,
+  "invalid_outputs": 0,
+  "latency_ms": 250,
+  "log": {
+   "attempts": 2,
+   "emails_masked": 1,
+   "error_kind": null,
+   "input_tokens": 100,
+   "invalid_outputs": 0,
+   "latency_ms": 250,
+   "model": "fake-model",
+   "output_tokens": 40,
+   "phones_masked": 1,
+   "prompt_version": "triage-v1",
+   "provider": "fake",
+   "status": "ok"
+  },
+  "masked": [
+   1,
+   1
+  ],
+  "model": "fake-model",
+  "prompt_version": "triage-v1",
+  "provider": "fake",
+  "raw_errors": [],
+  "reply_sha256": "cb3d74a23cc1fa899ab555290524a6d73479cd457110de18736095ed6a2dd696",
+  "request_id_length": 32,
+  "status": "ok",
+  "suggestion": {
+   "category": "hardware",
+   "confidence": 0.9,
+   "priority": "high",
+   "reason": "A device that does not start stops the person working.",
+   "reply": "Sorry your laptop will not start. Please hold the power button for 15 seconds."
+  },
+  "usage": [
+   100,
+   40
+  ],
+  "waits": [
+   3
+  ]
+ },
+ "timeout then valid": {
+  "attempts": 2,
+  "calls": [
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ],
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ]
+  ],
+  "error_kind": null,
+  "invalid_outputs": 0,
+  "latency_ms": 250,
+  "log": {
+   "attempts": 2,
+   "emails_masked": 1,
+   "error_kind": null,
+   "input_tokens": 100,
+   "invalid_outputs": 0,
+   "latency_ms": 250,
+   "model": "fake-model",
+   "output_tokens": 40,
+   "phones_masked": 1,
+   "prompt_version": "triage-v1",
+   "provider": "fake",
+   "status": "ok"
+  },
+  "masked": [
+   1,
+   1
+  ],
+  "model": "fake-model",
+  "prompt_version": "triage-v1",
+  "provider": "fake",
+  "raw_errors": [],
+  "reply_sha256": "cb3d74a23cc1fa899ab555290524a6d73479cd457110de18736095ed6a2dd696",
+  "request_id_length": 32,
+  "status": "ok",
+  "suggestion": {
+   "category": "hardware",
+   "confidence": 0.9,
+   "priority": "high",
+   "reason": "A device that does not start stops the person working.",
+   "reply": "Sorry your laptop will not start. Please hold the power button for 15 seconds."
+  },
+  "usage": [
+   100,
+   40
+  ],
+  "waits": [
+   0.5
+  ]
+ },
+ "timeout, invalid twice": {
+  "attempts": 3,
+  "calls": [
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ],
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ],
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    },
+    {
+     "content": "oops",
+     "role": "assistant"
+    },
+    {
+     "content": "That answer not valid JSON (Expecting value). Answer again with JSON only, matching the schema exactly.",
+     "role": "user"
+    }
+   ]
+  ],
+  "error_kind": "invalid_output",
+  "invalid_outputs": 2,
+  "latency_ms": 250,
+  "log": {
+   "attempts": 3,
+   "emails_masked": 1,
+   "error_kind": "invalid_output",
+   "input_tokens": 200,
+   "invalid_outputs": 2,
+   "latency_ms": 250,
+   "model": "fake-model",
+   "output_tokens": 80,
+   "phones_masked": 1,
+   "prompt_version": "triage-v1",
+   "provider": "fake",
+   "status": "unavailable"
+  },
+  "masked": [
+   1,
+   1
+  ],
+  "model": "fake-model",
+  "prompt_version": "triage-v1",
+  "provider": "fake",
+  "raw_errors": [
+   "not valid JSON (Expecting value)",
+   "not valid JSON (Expecting value)"
+  ],
+  "reply_sha256": null,
+  "request_id_length": 32,
+  "status": "unavailable",
+  "suggestion": null,
+  "usage": [
+   200,
+   80
+  ],
+  "waits": [
+   0.5
+  ]
+ },
+ "timeouts until retries run out": {
+  "attempts": 3,
+  "calls": [
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ],
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ],
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ]
+  ],
+  "error_kind": "timeout",
+  "invalid_outputs": 0,
+  "latency_ms": 250,
+  "log": {
+   "attempts": 3,
+   "emails_masked": 1,
+   "error_kind": "timeout",
+   "input_tokens": 0,
+   "invalid_outputs": 0,
+   "latency_ms": 250,
+   "model": "fake-model",
+   "output_tokens": 0,
+   "phones_masked": 1,
+   "prompt_version": "triage-v1",
+   "provider": "fake",
+   "status": "unavailable"
+  },
+  "masked": [
+   1,
+   1
+  ],
+  "model": "fake-model",
+  "prompt_version": "triage-v1",
+  "provider": "fake",
+  "raw_errors": [],
+  "reply_sha256": null,
+  "request_id_length": 32,
+  "status": "unavailable",
+  "suggestion": null,
+  "usage": [
+   0,
+   0
+  ],
+  "waits": [
+   0.5,
+   1.0
+  ]
+ },
+ "timeouts with no retries allowed": {
+  "attempts": 1,
+  "calls": [
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ]
+  ],
+  "error_kind": "timeout",
+  "invalid_outputs": 0,
+  "latency_ms": 250,
+  "log": {
+   "attempts": 1,
+   "emails_masked": 1,
+   "error_kind": "timeout",
+   "input_tokens": 0,
+   "invalid_outputs": 0,
+   "latency_ms": 250,
+   "model": "fake-model",
+   "output_tokens": 0,
+   "phones_masked": 1,
+   "prompt_version": "triage-v1",
+   "provider": "fake",
+   "status": "unavailable"
+  },
+  "masked": [
+   1,
+   1
+  ],
+  "model": "fake-model",
+  "prompt_version": "triage-v1",
+  "provider": "fake",
+  "raw_errors": [],
+  "reply_sha256": null,
+  "request_id_length": 32,
+  "status": "unavailable",
+  "suggestion": null,
+  "usage": [
+   0,
+   0
+  ],
+  "waits": []
+ },
+ "unavailable then invalid then valid": {
+  "attempts": 3,
+  "calls": [
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ],
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ],
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    },
+    {
+     "content": "oops",
+     "role": "assistant"
+    },
+    {
+     "content": "That answer not valid JSON (Expecting value). Answer again with JSON only, matching the schema exactly.",
+     "role": "user"
+    }
+   ]
+  ],
+  "error_kind": null,
+  "invalid_outputs": 1,
+  "latency_ms": 250,
+  "log": {
+   "attempts": 3,
+   "emails_masked": 1,
+   "error_kind": null,
+   "input_tokens": 200,
+   "invalid_outputs": 1,
+   "latency_ms": 250,
+   "model": "fake-model",
+   "output_tokens": 80,
+   "phones_masked": 1,
+   "prompt_version": "triage-v1",
+   "provider": "fake",
+   "status": "ok"
+  },
+  "masked": [
+   1,
+   1
+  ],
+  "model": "fake-model",
+  "prompt_version": "triage-v1",
+  "provider": "fake",
+  "raw_errors": [
+   "not valid JSON (Expecting value)"
+  ],
+  "reply_sha256": "cb3d74a23cc1fa899ab555290524a6d73479cd457110de18736095ed6a2dd696",
+  "request_id_length": 32,
+  "status": "ok",
+  "suggestion": {
+   "category": "hardware",
+   "confidence": 0.9,
+   "priority": "high",
+   "reason": "A device that does not start stops the person working.",
+   "reply": "Sorry your laptop will not start. Please hold the power button for 15 seconds."
+  },
+  "usage": [
+   200,
+   80
+  ],
+  "waits": [
+   0.5
+  ]
+ },
+ "valid first time": {
+  "attempts": 1,
+  "calls": [
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ]
+  ],
+  "error_kind": null,
+  "invalid_outputs": 0,
+  "latency_ms": 250,
+  "log": {
+   "attempts": 1,
+   "emails_masked": 1,
+   "error_kind": null,
+   "input_tokens": 100,
+   "invalid_outputs": 0,
+   "latency_ms": 250,
+   "model": "fake-model",
+   "output_tokens": 40,
+   "phones_masked": 1,
+   "prompt_version": "triage-v1",
+   "provider": "fake",
+   "status": "ok"
+  },
+  "masked": [
+   1,
+   1
+  ],
+  "model": "fake-model",
+  "prompt_version": "triage-v1",
+  "provider": "fake",
+  "raw_errors": [],
+  "reply_sha256": "cb3d74a23cc1fa899ab555290524a6d73479cd457110de18736095ed6a2dd696",
+  "request_id_length": 32,
+  "status": "ok",
+  "suggestion": {
+   "category": "hardware",
+   "confidence": 0.9,
+   "priority": "high",
+   "reason": "A device that does not start stops the person working.",
+   "reply": "Sorry your laptop will not start. Please hold the power button for 15 seconds."
+  },
+  "usage": [
+   100,
+   40
+  ],
+  "waits": []
+ },
+ "very long invalid output is cut in the repair message": {
+  "attempts": 2,
+  "calls": [
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    }
+   ],
+   [
+    {
+     "content": "<system prompt>",
+     "role": "system"
+    },
+    {
+     "content": "<ticket>\nTitle: VPN drops\nDescription: Call [PHONE] or mail [EMAIL]\n</ticket>",
+     "role": "user"
+    },
+    {
+     "content": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "role": "assistant"
+    },
+    {
+     "content": "That answer not valid JSON (Expecting value). Answer again with JSON only, matching the schema exactly.",
+     "role": "user"
+    }
+   ]
+  ],
+  "error_kind": null,
+  "invalid_outputs": 1,
+  "latency_ms": 250,
+  "log": {
+   "attempts": 2,
+   "emails_masked": 1,
+   "error_kind": null,
+   "input_tokens": 200,
+   "invalid_outputs": 1,
+   "latency_ms": 250,
+   "model": "fake-model",
+   "output_tokens": 80,
+   "phones_masked": 1,
+   "prompt_version": "triage-v1",
+   "provider": "fake",
+   "status": "ok"
+  },
+  "masked": [
+   1,
+   1
+  ],
+  "model": "fake-model",
+  "prompt_version": "triage-v1",
+  "provider": "fake",
+  "raw_errors": [
+   "not valid JSON (Expecting value)"
+  ],
+  "reply_sha256": "cb3d74a23cc1fa899ab555290524a6d73479cd457110de18736095ed6a2dd696",
+  "request_id_length": 32,
+  "status": "ok",
+  "suggestion": {
+   "category": "hardware",
+   "confidence": 0.9,
+   "priority": "high",
+   "reason": "A device that does not start stops the person working.",
+   "reply": "Sorry your laptop will not start. Please hold the power button for 15 seconds."
+  },
+  "usage": [
+   200,
+   80
+  ],
+  "waits": []
+ }
+}
