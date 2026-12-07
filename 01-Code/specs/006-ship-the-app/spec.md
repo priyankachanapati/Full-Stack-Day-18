@@ -1,6 +1,6 @@
 # Spec 006 – Ship the app: CI/CD, Docker deployment and observability (Day 18 / FS10)
 
-Status: in progress on branch `001-cicd-docker-observability`.
+Status: implemented on branch `001-cicd-docker-observability` (PR #1, open; not merged). FR-1 to FR-14 verified by tests, CI and the Compose runs listed in `03-Evidence/evidence-index.md`; cloud deployment and merge blocking by branch protection are deviations (see the end of this file).
 Source: curriculum rows A158–A163 (FS10). The lab asks for: 1) CI that lints, tests and builds the image;
 2) a Compose deployment with a health endpoint; 3) secrets through the environment or a secret store; 4) a dashboard
 or log query showing errors, latency and LLM cost per day. Rubric: CI completeness, reproducible deployment, secret

@@ -1,0 +1,30 @@
+# 2026-12-07T06:40:28Z full local regression after the CI demo was reverted (HEAD e49942d)
+$ ./run-tests.sh
+
+== backend: ruff + pytest with coverage
+All checks passed!
+TOTAL                                         2352     57    98%
+538 passed, 5 skipped in 78.07s (0:01:18)
+
+== llm-activities: ruff + pytest
+All checks passed!
+24 passed in 0.43s
+
+== agent-activities (Day 15 Activity 1): ruff + pytest
+All checks passed!
+5 passed in 0.05s
+
+== frontend: lint, typecheck, vitest
+oxlint: no warnings
+tsc: no errors
+ Test Files  15 passed (15)
+      Tests  101 passed (101)
+
+$ (backend) uv run ruff format --check .
+99 files already formatted
+
+$ (backend) TEST_POSTGRES_URL=<throwaway postgres:17 container> REQUIRE_POSTGRES=1 uv run pytest tests/test_postgres.py
+5 passed in 1.85s
+
+$ (frontend) npm run e2e
+  15 passed (26.0s)

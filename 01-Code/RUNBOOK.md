@@ -51,17 +51,18 @@ Restart policy is `unless-stopped`: containers come back after a crash or a Dock
 ## 3. Where the logs are
 
 All logs go to stdout and are kept by Docker (`docker compose logs`). API and web logs are one JSON object per line.
+The API log also has a few plain-text start-up lines (alembic, uvicorn), so the queries use `jq -R 'fromjson? | ...'`, which skips them.
 
 ```sh
 docker compose logs -f api web                         # follow
 docker compose logs --since 30m api                    # last 30 minutes
-docker compose logs --no-log-prefix api | jq -c 'select(.level=="ERROR")'               # errors
-docker compose logs --no-log-prefix api | jq -c 'select(.event=="http_request" and .status>=500) | {ts,route,status,request_id,trace_id}'
-docker compose logs --no-log-prefix api | jq -c 'select(.event=="http_request") | {route,duration_ms}' | sort | tail   # slow requests: see dashboard p95
-docker compose logs --no-log-prefix api | jq -c 'select(.event=="llm_call") | {ts,operation,model,status,input_tokens,output_tokens,latency_ms,estimated_cost_usd}'
-docker compose logs --no-log-prefix api | jq -s '[.[]|select(.event=="llm_call")] | group_by(.ts[0:10]) | map({day:.[0].ts[0:10], calls:length, tokens:(map(.input_tokens+.output_tokens)|add), usd:(map(.estimated_cost_usd)|add)})'
-docker compose logs --no-log-prefix api | jq -c 'select(.request_id=="<id from the X-Request-ID header>")'   # one request
-docker compose logs --no-log-prefix web | jq -c 'select(.status>=500)'                                    # nginx view
+docker compose logs --no-log-prefix api | jq -cR 'fromjson? | select(.level=="ERROR")'               # errors
+docker compose logs --no-log-prefix api | jq -cR 'fromjson? | select(.event=="http_request" and .status>=500) | {ts,route,status,request_id,trace_id}'
+docker compose logs --no-log-prefix api | jq -cR 'fromjson? | select(.event=="http_request") | {route,duration_ms}' | sort | tail   # slow requests: see dashboard p95
+docker compose logs --no-log-prefix api | jq -cR 'fromjson? | select(.event=="llm_call") | {ts,operation,model,status,input_tokens,output_tokens,latency_ms,estimated_cost_usd}'
+docker compose logs --no-log-prefix api | jq -sR '[split("\n")[] | fromjson? | select(.event=="llm_call")] | group_by(.ts[0:10]) | map({day:.[0].ts[0:10], calls:length, tokens:(map(.input_tokens+.output_tokens)|add), usd:(map(.estimated_cost_usd)|add)})'
+docker compose logs --no-log-prefix api | jq -cR 'fromjson? | select(.request_id=="<id from the X-Request-ID header>")'   # one request
+docker compose logs --no-log-prefix web | jq -cR 'fromjson? | select(.status>=500)'                                    # nginx view
 ```
 
 Fields: `ts` (UTC), `level`, `logger`, `event` (`http_request`, `llm_call`, `ai_triage`, `ai_chat`,
@@ -87,7 +88,7 @@ is billed 0, so the figures are "what this would cost on the paid tier").
 | Password authentication failed for user `tickets` after changing `POSTGRES_PASSWORD` | the password is set only when the volume is first created | put the old value back, or `down -v` (deletes data) |
 | Grafana LLM panels empty / "permission denied" | `docker compose logs db \| grep -i "reader role"`; the role is created only when the volume is new | `docker compose exec db psql -U tickets -d tickets`, then `CREATE ROLE grafana_reader LOGIN PASSWORD '<GRAFANA_DB_PASSWORD from .env>';` and `GRANT SELECT ON llm_usage TO grafana_reader;` |
 | No traces in Jaeger | `OTEL_EXPORTER_OTLP_ENDPOINT` in `.env`; profile running | set `http://jaeger:4318`, `docker compose --profile observability up -d --wait` |
-| AI triage says "unavailable, triage manually" | `docker compose logs api \| jq 'select(.event=="llm_call")'` → `status` (`error:auth`, `error:rate_limited`, `error:timeout`) | key in `.env`; Groq free-tier limits; manual triage keeps working |
+| AI triage says "unavailable, triage manually" | `docker compose logs --no-log-prefix api \| jq -cR 'fromjson? \| select(.event=="llm_call")'` → `status` (`error:auth`, `error:rate_limited`, `error:timeout`) | key in `.env`; Groq free-tier limits; manual triage keeps working |
 | Port already in use | `lsof -nP -iTCP:<port> -sTCP:LISTEN` | change `WEB_PORT`/`API_PORT`/… in `.env` |
 | Disk full | `docker system df` | `docker image prune`; old Prometheus data is kept 15 days |
 
