@@ -1,0 +1,10 @@
+# CI run 6 (e49942d): test restored with git revert (file identical to before the demo), all jobs green
+https://github.com/priyankachanapati/Full-Stack-Day-18/actions/runs/47765599731
+success  2026-12-07T06:40:14Z -> 2026-12-07T06:47:29Z
+  Frontend – oxlint, tsc, vitest, build: success
+  Backend – migrations and API on PostgreSQL 17: success
+  Backend – ruff, pytest (SQLite), activities: success
+  Secret scan (gitleaks) and tracked-file check: success
+  End to end – Playwright (local API, stub AI provider): success
+  Docker – build images, compose up, smoke test: success
+
