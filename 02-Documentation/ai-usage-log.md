@@ -3,7 +3,7 @@
 Tool used: **Claude Code** (Anthropic, model Opus 5.5) in the terminal, working autonomously under the learner's standing
 permission (workspace `CLAUDE.md`, 2026-12-01). Cursor and OpenCode were not used: the curriculum does not name them for
 Day 18. No other AI tool was used. The runtime LLM inside the application is Groq `openai/gpt-oss-20b` (learner's Day 14
-decision); it was called for real only in the observability runs (10 calls: 5 triage, 5 chat; 6,312 tokens; free tier).
+decision); it was called for real only in the observability runs and the demo (13 calls on 2026-12-07: 7 triage, 6 chat; 8,441 tokens; estimated $0.0018 at paid-tier prices; billed $0 on the free tier).
 
 | Step | What Claude Code did | Human decision / review |
 |---|---|---|

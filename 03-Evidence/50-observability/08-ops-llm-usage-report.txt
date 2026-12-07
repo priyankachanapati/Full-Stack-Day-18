@@ -1,0 +1,36 @@
+# 2026-12-07T06:27:36Z GET /ops/llm-usage?days=7 as agent chen@example.com (token not shown)
+{
+  "days": 7,
+  "since": "2026-12-01",
+  "rows": [
+    {
+      "day": "2026-12-07",
+      "model": "openai/gpt-oss-20b",
+      "requests": 13,
+      "errors": 0,
+      "input_tokens": 6373,
+      "output_tokens": 2068,
+      "avg_latency_ms": 1618,
+      "max_latency_ms": 2929,
+      "estimated_cost_usd": 0.00182789,
+      "priced": true
+    }
+  ],
+  "total_tokens": 8441,
+  "total_estimated_cost_usd": 0.00182789,
+  "pricing_source": "https://console.groq.com/docs/models",
+  "pricing_read_on": "2026-12-07",
+  "pricing_note": "List (on-demand) prices read from the Groq models page. The learner's account is on the free tier, so the amount actually billed is 0; these numbers estimate what the same traffic would cost on the paid tier. Cached-input discounts are ignored (no cached rate was shown).",
+  "prices": [
+    {
+      "model": "openai/gpt-oss-20b",
+      "input_usd_per_million": 0.17,
+      "output_usd_per_million": 0.36
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "input_usd_per_million": 0.33,
+      "output_usd_per_million": 0.71
+    }
+  ]
+}
