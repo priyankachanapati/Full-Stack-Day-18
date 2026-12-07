@@ -18,8 +18,7 @@ SPEC = json.loads((ROOT / "docs/openapi-spec.json").read_text())
 
 def test_health(client):
     # Day 18: /health is a readiness check and names the dependency it checked.
-    # CI DEMO (Day 18): deliberately wrong expectation to show that a failing test blocks the workflow.
-    assert client.get("/health").json() == {"status": "healthy", "checks": {"database": "ok"}}
+    assert client.get("/health").json() == {"status": "ok", "checks": {"database": "ok"}}
 
 
 def test_comments_are_added_in_order(client, make_ticket, user_id):
