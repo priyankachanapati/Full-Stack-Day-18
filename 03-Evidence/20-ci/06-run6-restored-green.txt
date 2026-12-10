@@ -1,0 +1,16 @@
+# CI run 6 (e49942d): test restored with git revert (file identical to before the demo), all jobs green
+https://github.com/priyankachanapati/Full-Stack-Day-18/actions/runs/47765599731
+success  2026-12-07T06:40:14Z -> 2026-12-07T06:47:29Z
+  Frontend – oxlint, tsc, vitest, build: success
+  Backend – migrations and API on PostgreSQL 17: success
+  Backend – ruff, pytest (SQLite), activities: success
+  Secret scan (gitleaks) and tracked-file check: success
+  End to end – Playwright (local API, stub AI provider): success
+  Docker – build images, compose up, smoke test: success
+
+  Unit and component tests (vitest): Tests  101 passed (101)
+  Migrations up, down and up; API round trip; usage report; read-only role; outage:  5 passed in 1.96s 
+  Tests with branch coverage (fails below 90 %): 538 passed, 5 skipped in 256.09s (0:04:16)
+  LLM activities (Day 14) – lint and tests: 24 passed in 1.21s
+  Agent activities (Day 15) – lint and tests: 5 passed in 0.19s
+  Playwright: 15 passed (58.1s)

@@ -24,9 +24,11 @@ from ticket_api.database import (
     make_async_engine,
     make_engine,
 )
+from ticket_api.dependencies import get_usage_recorder
 from ticket_api.knowledge.store import KnowledgeBase
 from ticket_api.main import app, get_agent_client, get_knowledge_base, get_provider
 from ticket_api.models import User
+from ticket_api.observability.llm import UsageRecorder
 
 ROOT = Path(__file__).parents[1]
 
@@ -140,6 +142,7 @@ def memory_client(memory_engine, provider, knowledge) -> Iterator[TestClient]:
 
     app.dependency_overrides[get_session] = override
     use_database(str(memory_engine.url))
+    app.dependency_overrides[get_usage_recorder] = lambda: UsageRecorder(factory)  # Day 18
     app.dependency_overrides[get_knowledge_base] = lambda: knowledge
     app.dependency_overrides[get_provider] = lambda: provider
     app.dependency_overrides[get_agent_client] = lambda: None
@@ -177,6 +180,7 @@ def anonymous(db: Session, provider: FakeProvider, knowledge) -> Iterator[TestCl
 
     app.dependency_overrides[get_session] = override
     engine = use_database(db.get_bind().url.render_as_string(hide_password=False))
+    app.dependency_overrides[get_usage_recorder] = lambda: UsageRecorder(factory)  # Day 18
     app.dependency_overrides[get_knowledge_base] = lambda: knowledge
     app.dependency_overrides[get_provider] = lambda: provider
     app.dependency_overrides[get_agent_client] = lambda: None  # agent tests set their own model

@@ -1,0 +1,25 @@
+# 2026-12-07T06:27:27Z JSON logs from the api container after one traffic round (deploy/traffic.py --rounds 1 --ai)
+$ docker compose logs --no-log-prefix api | jq -cR "fromjson? | select(.event==\"llm_call\")"
+{"ts":"2026-12-07T06:27:24.553+00:00","level":"INFO","logger":"ticket_api.llm","event":"llm_call","operation":"triage","provider":"groq","model":"openai/gpt-oss-20b","status":"ok","input_tokens":700,"output_tokens":119,"latency_ms":2670,"estimated_cost_usd":0.00016184,"request_id":"f4e6d6e1e617701e3ad025dfa911c5d2","trace_id":"b3d0ddc7a76f522c2eda3f5368b53085","span_id":"3338598946bf903f"}
+{"ts":"2026-12-07T06:27:27.247+00:00","level":"INFO","logger":"ticket_api.llm","event":"llm_call","operation":"chat","provider":"groq","model":"openai/gpt-oss-20b","status":"ok","input_tokens":246,"output_tokens":233,"latency_ms":2664,"estimated_cost_usd":0.0001257,"request_id":"540b455cf6fc1065481d436011358a6e","trace_id":"9e012841885d0d32a2a21781c3d4291c","span_id":"75e3da8b98d5c3a6"}
+
+$ ... | jq -cR "fromjson? | select(.event==\"http_request\" and .route==\"/tickets/{ticket_id}/triage\")"
+{"ts":"2026-12-07T06:27:24.576+00:00","level":"INFO","logger":"ticket_api.http","event":"http_request","method":"POST","route":"/tickets/{ticket_id}/triage","status":200,"duration_ms":2743.2,"request_id":"f4e6d6e1e617701e3ad025dfa911c5d2","trace_id":"b3d0ddc7a76f522c2eda3f5368b53085","span_id":"bd78ba8befbad972"}
+
+## query: errors (status >= 400) by status and route
+   1 422 /tickets
+   1 404 /tickets/{ticket_id}
+   1 401 /tickets
+
+## query: p95 latency per route from the logs (ms, requests, route)
+2743.2	1	/tickets/{ticket_id}/triage
+2673.5	1	/chat
+207.0	1	/tickets/{ticket_id}/similar
+119.0	1	/token
+22.1	1	/knowledge/search
+10.4	1	/ops/llm-usage
+6.6	4	/tickets
+4.3	1	/dashboard
+
+## query: LLM calls, tokens and estimated cost per day from the logs
+2026-12-07 calls=2 tokens=1298 usd=0.00028754

@@ -52,6 +52,7 @@ import ticket_api
 from ticket_api import models, security
 from ticket_api.agent import approvals, audit
 from ticket_api.agent.tools import AddCommentArgs
+from ticket_api.observability.llm import UsageRecorder, observe_agent_run
 
 set_tracing_disabled(True)
 
@@ -211,6 +212,7 @@ async def ask(
     client: AsyncOpenAI,
     settings: AgentSettings,
     now: Callable[[], datetime] = models.utc_now,
+    recorder: UsageRecorder | None = None,
 ) -> AgentReply:
     trace_id = secrets.token_hex(16)
     started = time.perf_counter()
@@ -252,10 +254,14 @@ async def ask(
                 model=OpenAIChatCompletionsModel(model=settings.model, openai_client=client),
                 model_settings=_model_settings(settings.model),
             )
-            result = await asyncio.wait_for(
-                Runner.run(agent, items, max_turns=settings.max_steps, hooks=budget),
-                timeout=settings.run_timeout,
-            )
+            # Day 18: one span and one llm_usage row for the whole run (tokens summed by the SDK).
+            with observe_agent_run("groq", settings.model, recorder) as call:
+                result = await asyncio.wait_for(
+                    Runner.run(agent, items, max_turns=settings.max_steps, hooks=budget),
+                    timeout=settings.run_timeout,
+                )
+                usage = result.context_wrapper.usage
+                call.input_tokens, call.output_tokens = usage.input_tokens, usage.output_tokens
     except (MaxTurnsExceeded, ToolBudgetExceeded) as exc:
         what = "steps" if isinstance(exc, MaxTurnsExceeded) else "tool calls"
         limit = settings.max_steps if what == "steps" else settings.max_tool_calls

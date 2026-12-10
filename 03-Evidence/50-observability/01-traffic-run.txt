@@ -1,0 +1,37 @@
+# 2026-12-07T06:02:17Z python3 -I deploy/traffic.py --ai --rounds 3  (real Groq calls through the web container)
+round 1
+  list tickets 200
+  dashboard 200
+  create ticket 201 9
+  similar tickets 200
+  knowledge search 200
+  deliberate 404 (unknown ticket) 404
+  deliberate 422 (empty title) 422
+  deliberate 401 (bad token) 401
+  AI triage 200 ok tokens in/out 700/100 latency 2792 ms
+  AI chat 200 {'input_tokens': 246, 'output_tokens': 250}
+  /ops/llm-usage 200 total tokens 1296 estimated USD 0.00028682
+round 2
+  list tickets 200
+  dashboard 200
+  create ticket 201 10
+  similar tickets 200
+  knowledge search 200
+  deliberate 404 (unknown ticket) 404
+  deliberate 422 (empty title) 422
+  deliberate 401 (bad token) 401
+  AI triage 200 ok tokens in/out 700/109 latency 612 ms
+  AI chat 200 {'input_tokens': 246, 'output_tokens': 155}
+  /ops/llm-usage 200 total tokens 2506 estimated USD 0.00054268
+round 3
+  list tickets 200
+  dashboard 200
+  create ticket 201 11
+  similar tickets 200
+  knowledge search 200
+  deliberate 404 (unknown ticket) 404
+  deliberate 422 (empty title) 422
+  deliberate 401 (bad token) 401
+  AI triage 200 ok tokens in/out 700/119 latency 712 ms
+  AI chat 200 {'input_tokens': 246, 'output_tokens': 192}
+  /ops/llm-usage 200 total tokens 3763 estimated USD 0.00081546

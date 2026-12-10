@@ -18,6 +18,16 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Day 18: the database is unreachable (body: status unavailable, checks.database unreachable)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
           }
         }
       }
@@ -1437,20 +1447,120 @@
           }
         }
       }
+    },
+    "/health/live": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Day 18: the process answers (no dependency checked)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ops/llm-usage": {
+      "get": {
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 90,
+              "default": 7
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LlmUsageReport"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
       "Health": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "unavailable"
+            ],
+            "title": "Status"
+          },
+          "checks": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "unreachable"
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checks"
+          }
+        },
         "type": "object",
         "required": [
           "status"
         ],
-        "properties": {
-          "status": {
-            "type": "string"
-          }
-        }
+        "title": "Health",
+        "description": "Day 18: `checks` lists each critical dependency (only on /health, not on /health/live)."
       },
       "User": {
         "type": "object",
@@ -2729,6 +2839,146 @@
             "type": "string"
           }
         }
+      },
+      "LlmUsageReport": {
+        "properties": {
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          },
+          "since": {
+            "type": "string",
+            "title": "Since"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/LlmUsageDay"
+            },
+            "type": "array",
+            "title": "Rows"
+          },
+          "total_tokens": {
+            "type": "integer",
+            "title": "Total Tokens"
+          },
+          "total_estimated_cost_usd": {
+            "type": "number",
+            "title": "Total Estimated Cost Usd"
+          },
+          "pricing_source": {
+            "type": "string",
+            "title": "Pricing Source"
+          },
+          "pricing_read_on": {
+            "type": "string",
+            "title": "Pricing Read On"
+          },
+          "pricing_note": {
+            "type": "string",
+            "title": "Pricing Note"
+          },
+          "prices": {
+            "items": {
+              "$ref": "#/components/schemas/ModelPrice"
+            },
+            "type": "array",
+            "title": "Prices"
+          }
+        },
+        "type": "object",
+        "required": [
+          "days",
+          "since",
+          "rows",
+          "total_tokens",
+          "total_estimated_cost_usd",
+          "pricing_source",
+          "pricing_read_on",
+          "pricing_note",
+          "prices"
+        ],
+        "title": "LlmUsageReport"
+      },
+      "LlmUsageDay": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "title": "Day"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "requests": {
+            "type": "integer",
+            "title": "Requests"
+          },
+          "errors": {
+            "type": "integer",
+            "title": "Errors"
+          },
+          "input_tokens": {
+            "type": "integer",
+            "title": "Input Tokens"
+          },
+          "output_tokens": {
+            "type": "integer",
+            "title": "Output Tokens"
+          },
+          "avg_latency_ms": {
+            "type": "integer",
+            "title": "Avg Latency Ms"
+          },
+          "max_latency_ms": {
+            "type": "integer",
+            "title": "Max Latency Ms"
+          },
+          "estimated_cost_usd": {
+            "type": "number",
+            "title": "Estimated Cost Usd"
+          },
+          "priced": {
+            "type": "boolean",
+            "title": "Priced"
+          }
+        },
+        "type": "object",
+        "required": [
+          "day",
+          "model",
+          "requests",
+          "errors",
+          "input_tokens",
+          "output_tokens",
+          "avg_latency_ms",
+          "max_latency_ms",
+          "estimated_cost_usd",
+          "priced"
+        ],
+        "title": "LlmUsageDay"
+      },
+      "ModelPrice": {
+        "properties": {
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "input_usd_per_million": {
+            "type": "number",
+            "title": "Input Usd Per Million"
+          },
+          "output_usd_per_million": {
+            "type": "number",
+            "title": "Output Usd Per Million"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "input_usd_per_million",
+          "output_usd_per_million"
+        ],
+        "title": "ModelPrice"
       }
     }
   }

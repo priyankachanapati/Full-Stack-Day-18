@@ -1,0 +1,4 @@
+# Reviewed false positives (one fingerprint each: commit:file:rule:line). Never add real secrets here; rotate them instead.
+# 2026-12-07: GPG_KEY in the image environment listing is the public CPython release-signing key id set by the
+# official python:3.12 base image (also printed by `docker image inspect`), not a credential.
+3767595d1becd4e588a2bf0be62412acf441ad02:03-Evidence/30-docker/05-image-size-and-contents.txt:generic-api-key:35

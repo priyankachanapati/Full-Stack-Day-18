@@ -1,0 +1,26 @@
+## 2026-12-07T05:57:15Z docker compose ps
+SERVICE   IMAGE                STATUS                    PORTS
+api       ticket-api:local     Up 21 seconds (healthy)   127.0.0.1:8070->8000/tcp
+db        postgres:17-alpine   Up 27 seconds (healthy)   5432/tcp
+web       ticket-web:local     Up 15 seconds (healthy)   127.0.0.1:8090->8080/tcp
+
+## health through the web container (nginx -> api)
+HTTP/1.1 200 OK
+Content-Type: application/json
+x-request-id: 35280e101e08b46e4fab608bedd2cff3
+{"status":"ok","checks":{"database":"ok"}}
+
+## liveness
+HTTP/1.1 200 OK
+{"status":"ok"}
+
+## metrics are not exposed through the web container
+GET /api/metrics -> 404
+GET /api//metrics -> 404
+
+## web root and security headers
+HTTP/1.1 200 OK
+Server: nginx
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'

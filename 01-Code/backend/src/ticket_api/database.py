@@ -10,7 +10,17 @@ from sqlalchemy.ext.asyncio import (
 )
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
-DATABASE_URL = os.getenv("DATABASE_URL") or "sqlite:///./ticket_api.db"
+
+def normalise_url(url: str) -> str:
+    """Day 18: postgres:// and postgresql:// use psycopg 3, which has a sync and an asyncio mode."""
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg://" + url.removeprefix(prefix)
+    return url
+
+
+DATABASE_URL = normalise_url(os.getenv("DATABASE_URL") or "sqlite:///./ticket_api.db")
+PG_CONNECT_TIMEOUT = {"connect_timeout": 3}  # seconds; a dead database fails the health check fast
 
 
 class Base(DeclarativeBase):
@@ -26,8 +36,13 @@ def _foreign_keys_on(engine: Engine) -> None:
 
 
 def make_engine(url: str) -> Engine:
+    url = normalise_url(url)
     sqlite = url.startswith("sqlite")
-    engine = create_engine(url, connect_args={"check_same_thread": False} if sqlite else {})
+    engine = create_engine(
+        url,
+        connect_args={"check_same_thread": False} if sqlite else PG_CONNECT_TIMEOUT,
+        pool_pre_ping=not sqlite,
+    )
     if sqlite:
         _foreign_keys_on(engine)
     return engine
@@ -43,7 +58,10 @@ def async_url(url: str) -> str:
 def make_async_engine(url: str, **options) -> AsyncEngine:
     """Day 17: asyncio engine. Requests that only wait on the database no longer hold a worker
     thread."""
-    engine = create_async_engine(async_url(url), **options)
+    url = async_url(normalise_url(url))
+    if not url.startswith("sqlite"):
+        options = {"connect_args": PG_CONNECT_TIMEOUT, "pool_pre_ping": True, **options}
+    engine = create_async_engine(url, **options)
     if engine.dialect.name == "sqlite":
         _foreign_keys_on(engine.sync_engine)
     return engine

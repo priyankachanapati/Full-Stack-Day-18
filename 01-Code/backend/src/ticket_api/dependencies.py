@@ -17,9 +17,10 @@ from ticket_api.agent import runner as agent_runner
 from ticket_api.ai.provider import Provider, build_provider
 from ticket_api.ai.settings import AiSettings
 from ticket_api.ai.triage import TriageService
-from ticket_api.database import get_async_session, get_session
+from ticket_api.database import SessionLocal, get_async_session, get_session
 from ticket_api.knowledge.embeddings import MiniLmEmbedder
 from ticket_api.knowledge.store import KnowledgeBase
+from ticket_api.observability.llm import ObservedProvider, UsageRecorder
 from ticket_api.security import AsyncCurrentUser, CurrentUser
 from ticket_service.models import Status
 from ticket_service.service import ALLOWED_TRANSITIONS
@@ -86,8 +87,19 @@ def get_provider() -> Provider | None:
 AiProvider = Annotated[Provider | None, Depends(get_provider)]
 
 
-def get_triage_service(provider: AiProvider) -> TriageService:
-    return TriageService(provider, max_retries=AiSettings.from_env().max_retries)
+@lru_cache
+def get_usage_recorder() -> UsageRecorder:
+    """Day 18: writes one llm_usage row per model call (own session; tests point it at their
+    database)."""
+    return UsageRecorder(SessionLocal)
+
+
+UsageLog = Annotated[UsageRecorder, Depends(get_usage_recorder)]
+
+
+def get_triage_service(provider: AiProvider, recorder: UsageLog) -> TriageService:
+    observed = ObservedProvider(provider, "triage", recorder) if provider else None
+    return TriageService(observed, max_retries=AiSettings.from_env().max_retries)
 
 
 Triager = Annotated[TriageService, Depends(get_triage_service)]

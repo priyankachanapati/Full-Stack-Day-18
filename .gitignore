@@ -31,3 +31,6 @@
 # Day 17: Playwright HTML reports embed typed values (throwaway e2e password); keep them local
 03-Evidence/30-e2e/run-*/html-report/*
 !03-Evidence/30-e2e/run-*/html-report/results.json
+# Day 18: same rule for this day's Playwright reports (they embed the random throwaway e2e password)
+03-Evidence/20-e2e/run-*/html-report/*
+!03-Evidence/20-e2e/run-*/html-report/results.json

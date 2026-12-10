@@ -1,0 +1,9 @@
+# Day 18: Prometheus scrapes the API's /metrics inside the Compose network.
+global:
+  scrape_interval: 5s
+  evaluation_interval: 15s
+scrape_configs:
+  - job_name: ticket-api
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["api:8000"]

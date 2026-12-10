@@ -1,0 +1,14 @@
+# CI run 3 (2560fa2): the secret-scan gate blocked the run
+https://github.com/priyankachanapati/Full-Stack-Day-18/actions/runs/47763491105
+  Backend – ruff, pytest (SQLite), activities: completed success
+  Secret scan (gitleaks) and tracked-file check: completed failure
+  End to end – Playwright (local API, stub AI provider): completed success
+  Frontend – oxlint, tsc, vitest, build: completed success
+  Backend – migrations and API on PostgreSQL 17: completed success
+  Docker – build images, compose up, smoke test: completed skipped
+
+gitleaks finding (from the job's SARIF artifact; the matched value is not reproduced here):
+  rule generic-api-key, file 03-Evidence/30-docker/05-image-size-and-contents.txt line 35, commit 3767595
+
+Review: line 35 is GPG_KEY=... from the official python:3.12 base image, i.e. the public CPython release-signing key id,
+not a credential. Resolution: one fingerprint in .gitleaksignore (commit b879941) with the reason; the rule itself is unchanged.

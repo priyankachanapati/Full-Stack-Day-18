@@ -1,0 +1,52 @@
+# 2026-12-07T06:02:54Z privacy scan of the running Compose stack (values are never printed)
+traces scanned: 61, spans: 192
+
+## Jaeger traces (all spans, tags, events): 227,808 characters
+  secret SEED_PASSWORD             not found
+  secret GROQ_API_KEY              not found
+  secret JWT_SECRET                not found
+  secret POSTGRES_PASSWORD         not found
+  secret GRAFANA_ADMIN_PASSWORD    not found
+  secret GRAFANA_DB_PASSWORD       not found
+  ticket title                     not found
+  ticket description               not found
+  chat question                    not found
+  search text (query string)       not found
+  search text (decoded)            not found
+  seeded user email                not found
+  Authorization header             not found
+  client user agent                not found
+
+## api + web container logs: 25,211 characters
+  secret SEED_PASSWORD             not found
+  secret GROQ_API_KEY              not found
+  secret JWT_SECRET                not found
+  secret POSTGRES_PASSWORD         not found
+  secret GRAFANA_ADMIN_PASSWORD    not found
+  secret GRAFANA_DB_PASSWORD       not found
+  ticket title                     not found
+  ticket description               not found
+  chat question                    not found
+  search text (query string)       not found
+  search text (decoded)            not found
+  seeded user email                not found
+  Authorization header             not found
+  client user agent                not found
+
+## /metrics: 30,107 characters
+  secret SEED_PASSWORD             not found
+  secret GROQ_API_KEY              not found
+  secret JWT_SECRET                not found
+  secret POSTGRES_PASSWORD         not found
+  secret GRAFANA_ADMIN_PASSWORD    not found
+  secret GRAFANA_DB_PASSWORD       not found
+  ticket title                     not found
+  ticket description               not found
+  chat question                    not found
+  search text (query string)       not found
+  search text (decoded)            not found
+  seeded user email                not found
+  Authorization header             not found
+  client user agent                not found
+
+result: nothing sensitive found

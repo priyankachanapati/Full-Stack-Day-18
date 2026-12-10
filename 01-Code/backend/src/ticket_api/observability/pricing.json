@@ -1,0 +1,11 @@
+{
+  "currency": "USD",
+  "unit": "per 1M tokens",
+  "source": "https://console.groq.com/docs/models",
+  "read_on": "2026-12-07",
+  "note": "List (on-demand) prices read from the Groq models page. The learner's account is on the free tier, so the amount actually billed is 0; these numbers estimate what the same traffic would cost on the paid tier. Cached-input discounts are ignored (no cached rate was shown).",
+  "models": {
+    "openai/gpt-oss-20b": {"input": 0.17, "output": 0.36},
+    "openai/gpt-oss-120b": {"input": 0.33, "output": 0.71}
+  }
+}

@@ -1,0 +1,23 @@
+# 2026-12-07T06:03:26Z steady traffic (8 rounds, no model calls), then 2 rounds with model calls
+8
+  AI triage 200 ok tokens in/out 700/151 latency 2767 ms
+  AI chat 200 {'input_tokens': 246, 'output_tokens': 209}
+  /ops/llm-usage 200 total tokens 5069 estimated USD 0.00110588
+  AI triage 200 ok tokens in/out 700/115 latency 571 ms
+  AI chat 200 {'input_tokens': 246, 'output_tokens': 182}
+  /ops/llm-usage 200 total tokens 6312 estimated USD 0.00137362
+
+## 06:03:34 5xx episode: database stopped for ~20 s while signed-in requests continue
+ Container ticket-app-db-1 Stopped 
+06:03:34 GET /api/tickets -> 500
+06:03:39 GET /api/tickets -> 500
+06:03:43 GET /api/tickets -> 500
+06:03:46 GET /api/tickets -> 500
+06:03:50 GET /api/tickets -> 500
+06:03:54 GET /api/tickets -> 500
+ Container ticket-app-db-1 Started 
+06:04:04 after restart GET /api/tickets -> 200
+
+## one 500 log line from the API (JSON)
+{"ts": "2026-12-07T06:03:56.536+00:00", "level": "ERROR", "logger": "ticket_api.http", "event": "http_request", "method": "GET", "route": "/tickets", "status": 500, "duration_ms": 2014.9, "request_id": "30d1b20fca0128ee75209c3391e1ce14", "trace_id": "1197525a57c04057a589a29e81d00bed", "span_id": "b6ffa9b99f318757"}
+{"ts": "2026-12-07T06:03:56.533+00:00", "level": "ERROR", "logger": "ticket_api.errors", "message": "Unhandled error", "request_id": "30d1b20fca0128ee75209c3391e1ce14", "trace_id": "1197525a57c04057a589a29e81d00bed", "span_id": "b6ffa9b99f318757", "error_type": "OperationalError", "stack": ["base.py:401 in _create_connection", "base.py:690 in __init__", "base.py:947 in __connect", "langhelpers.py:166 in __exit__", "base.py:943 in __connect", "create.py:643 in connect", "default.py:869 in connect", "psycopg.py:760 in connect", "concurrency.py:171 in await_", "concurrency.py:209 in greenlet_spaw

@@ -1,4 +1,8 @@
-"""Makes the `ticket_api.ai` log lines visible under uvicorn and, optionally, in a file."""
+"""Makes the `ticket_api.ai` log lines visible under uvicorn and, optionally, in a file.
+
+Day 18: the app no longer calls this; `ticket_api.observability.logs.configure` writes all app logs
+as JSON lines
+(and still honours AI_LOG_FILE). Kept unchanged for scripts and its existing test."""
 
 import logging
 import os

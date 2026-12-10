@@ -1,0 +1,27 @@
+# CI run 5 (8889f55): deliberately failing test blocks the workflow
+https://github.com/priyankachanapati/Full-Stack-Day-18/actions/runs/47764726253
+failure  2026-12-07T06:33:40Z -> 2026-12-07T06:38:57Z
+  Backend – ruff, pytest (SQLite), activities: failure
+  Secret scan (gitleaks) and tracked-file check: success
+  Backend – migrations and API on PostgreSQL 17: success
+  Frontend – oxlint, tsc, vitest, build: success
+  End to end – Playwright (local API, stub AI provider): success
+  Docker – build images, compose up, smoke test: skipped
+
+## backend job log (lint passed, then pytest failed on the changed assertion)
+All checks passed!
+99 files already formatted
+E       AssertionError: assert {'status': 'o...abase': 'ok'}} == {'status': 'h...abase': 'ok'}}
+E         {'status': 'ok'} != {'status': 'healthy'}
+tests/test_users_comments_contract.py:22: AssertionError
+FAILED tests/test_users_comments_contract.py::test_health - AssertionError: assert {'status': 'o...abase': 'ok'}} == {'status': 'h...abase': 'ok'}}
+1 failed, 537 passed, 5 skipped in 285.62s (0:04:45)
+##[error]Process completed with exit code 1.
+
+## PR #1 checks at that moment
+Backend – ruff, pytest (SQLite), activities	fail
+Docker – build images, compose up, smoke test	skipping
+Backend – migrations and API on PostgreSQL 17	pass
+End to end – Playwright (local API, stub AI provider)	pass
+Frontend – oxlint, tsc, vitest, build	pass
+Secret scan (gitleaks) and tracked-file check	pass

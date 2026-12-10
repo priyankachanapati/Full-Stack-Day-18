@@ -1,0 +1,113 @@
+# Day 18: the ticket application with Docker Compose.
+#   ./deploy/init-env.sh                                          # once: .env with random secrets (git-ignored)
+#   docker compose up -d --build --wait                           # db + api + web
+#   docker compose --profile observability up -d --build --wait   # + Jaeger, Prometheus, Grafana
+# Secrets come only from .env or the shell; Compose stops with a message when a required one is missing.
+# Host ports are bound to 127.0.0.1 only.
+name: ticket-app
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-tickets}
+      POSTGRES_USER: ${POSTGRES_USER:-tickets}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run ./deploy/init-env.sh to create .env}
+      GRAFANA_DB_PASSWORD: ${GRAFANA_DB_PASSWORD:-}  # read-only dashboard role (llm_usage only)
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./deploy/postgres/init-grafana-reader.sh:/docker-entrypoint-initdb.d/10-grafana-reader.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ./backend
+    image: ticket-api:local
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-tickets}:${POSTGRES_PASSWORD:?run ./deploy/init-env.sh to create .env}@db:5432/${POSTGRES_DB:-tickets}
+      JWT_SECRET: ${JWT_SECRET:?run ./deploy/init-env.sh to create .env}
+      ACCESS_TOKEN_MINUTES: ${ACCESS_TOKEN_MINUTES:-30}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}  # optional: without it triage falls back to manual
+      AI_MODEL: ${AI_MODEL:-openai/gpt-oss-20b}
+      AI_TIMEOUT_SECONDS: ${AI_TIMEOUT_SECONDS:-20}
+      AI_MAX_RETRIES: ${AI_MAX_RETRIES:-2}
+      KNOWLEDGE_ENABLED: ${KNOWLEDGE_ENABLED:-1}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      APP_ENV: ${APP_ENV:-local-compose}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}  # http://jaeger:4318 with the profile
+      OTEL_SERVICE_NAME: ticket-api
+      FORWARDED_ALLOW_IPS: "*"  # the API port is reached by the web container and from 127.0.0.1 only
+    volumes:
+      - knowledge-data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${API_PORT:-8070}:8000"  # for curl and health checks from this machine only
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./frontend
+    image: ticket-web:local
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8090}:8080"
+    restart: unless-stopped
+
+  jaeger:
+    profiles: [observability]
+    image: jaegertracing/jaeger:2.13.0
+    ports:
+      - "127.0.0.1:${JAEGER_PORT:-16686}:16686"  # UI; OTLP (4317/4318) stays inside the network
+    restart: unless-stopped
+
+  prometheus:
+    profiles: [observability]
+    image: prom/prometheus:v3.8.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=15d
+    volumes:
+      - ./deploy/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
+    restart: unless-stopped
+
+  grafana:
+    profiles: [observability]
+    image: grafana/grafana:12.3.0
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?run ./deploy/init-env.sh to create .env}
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+      GRAFANA_DB_PASSWORD: ${GRAFANA_DB_PASSWORD:-}
+      POSTGRES_DB: ${POSTGRES_DB:-tickets}
+    volumes:
+      - ./deploy/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3300}:3000"
+    restart: unless-stopped
+
+volumes:
+  db-data:
+  knowledge-data:
+  prometheus-data:
+  grafana-data:

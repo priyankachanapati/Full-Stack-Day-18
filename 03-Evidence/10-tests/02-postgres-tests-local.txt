@@ -1,0 +1,7 @@
+# 2026-12-07T05:48:48Z local postgres:17-alpine container (throwaway, 127.0.0.1:55432); URL with password not shown
+tests/test_postgres.py::test_migrations_go_up_down_and_up_again_on_postgres PASSED [ 20%]
+tests/test_postgres.py::test_health_and_a_ticket_round_trip_on_postgres PASSED [ 40%]
+tests/test_postgres.py::test_daily_usage_report_runs_on_postgres PASSED  [ 60%]
+tests/test_postgres.py::test_dashboard_reader_may_read_llm_usage_and_nothing_else PASSED [ 80%]
+tests/test_postgres.py::test_health_is_503_quickly_when_postgres_is_unreachable PASSED [100%]
+============================== 5 passed in 1.80s ===============================
